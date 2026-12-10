@@ -9,14 +9,20 @@ public sealed record ResetPasswordRequest
     {
     }
 
-    public ResetPasswordRequest(string token, string newPassword)
+    public ResetPasswordRequest(string email, string code, string newPassword)
     {
-        Token = token;
+        Email = email;
+        Code = code;
         NewPassword = newPassword;
     }
 
     [Required]
-    public string Token { get; init; } = string.Empty;
+    [EmailAddress]
+    public string Email { get; init; } = string.Empty;
+
+    [Required]
+    [RegularExpression("^[0-9]{6}$", ErrorMessage = "El código debe tener seis dígitos.")]
+    public string Code { get; init; } = string.Empty;
 
     [Required]
     [MinLength(8)]

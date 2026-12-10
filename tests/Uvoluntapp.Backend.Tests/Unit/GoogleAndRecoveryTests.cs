@@ -79,15 +79,68 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
-    public void RecoveryTokenExpiresAfterThirtyMinutesAndCannotBeReused()
+    public void RecoveryCodeExpiresAndCannotBeReused()
     {
         var issuedAt = new DateTime(2026, 11, 19, 8, 0, 0, DateTimeKind.Utc);
-        var token = PasswordRecoveryToken.Create(Guid.NewGuid(), "hash", issuedAt);
+        var expired = PasswordRecoveryToken.Create(Guid.NewGuid(), "123456", issuedAt, "person@example.com");
+        Assert.Equal(OneTimeCodeRejectionReason.EXPIRED, expired.Verify("123456", issuedAt.AddMinutes(10)).RejectionReason);
 
-        Assert.False(token.TryConsume(issuedAt.AddMinutes(30)));
-        var valid = PasswordRecoveryToken.Create(Guid.NewGuid(), "hash", issuedAt);
-        Assert.True(valid.TryConsume(issuedAt.AddMinutes(1)));
-        Assert.False(valid.TryConsume(issuedAt.AddMinutes(2)));
+        var valid = PasswordRecoveryToken.Create(Guid.NewGuid(), "123456", issuedAt, "person@example.com");
+        Assert.True(valid.Verify("123456", issuedAt.AddMinutes(1)).IsValid);
+        Assert.Equal(OneTimeCodeRejectionReason.ALREADY_USED, valid.Verify("123456", issuedAt.AddMinutes(2)).RejectionReason);
+    }
+
+    [Fact]
+    public void RecoveryCodeValidityIsConfigurable()
+    {
+        var issuedAt = new DateTime(2026, 11, 19, 8, 0, 0, DateTimeKind.Utc);
+        var token = PasswordRecoveryToken.Create(Guid.NewGuid(), "123456", issuedAt, "person@example.com", validityMinutes: 3);
+
+        Assert.Equal(issuedAt.AddMinutes(3), token.ExpiresAt);
+        Assert.Throws<ArgumentException>(() => PasswordRecoveryToken.Create(Guid.NewGuid(), "12345a", issuedAt, "person@example.com"));
+    }
+
+    [Fact]
+    public void WrongRecoveryCodesAddUpToLockout()
+    {
+        var issuedAt = new DateTime(2026, 11, 19, 8, 0, 0, DateTimeKind.Utc);
+        var token = PasswordRecoveryToken.Create(Guid.NewGuid(), "123456", issuedAt, "person@example.com");
+
+        Assert.Equal(OneTimeCodeRejectionReason.INVALID_CODE, token.Verify("000000", issuedAt, maxAttempts: 3).RejectionReason);
+        Assert.Equal(OneTimeCodeRejectionReason.INVALID_CODE, token.Verify("000001", issuedAt, maxAttempts: 3).RejectionReason);
+        Assert.Equal(OneTimeCodeRejectionReason.ATTEMPTS_EXHAUSTED, token.Verify("000002", issuedAt, maxAttempts: 3).RejectionReason);
+        Assert.Equal(OneTimeCodeRejectionReason.ATTEMPTS_EXHAUSTED, token.Verify("123456", issuedAt, maxAttempts: 3).RejectionReason);
+        Assert.Null(token.UsedAt);
+    }
+
+    [Fact]
+    public async Task ResetRejectsWrongCodesSavesAttemptsAndLocksOut()
+    {
+        var store = new FakeRecoveryAccounts(Guid.NewGuid());
+        await RequestRecoveryAsync(store);
+        var service = RecoveryServiceFor(store, new FakeEmailSender(), maxAttempts: 2);
+
+        var first = await Assert.ThrowsAsync<AccountException>(() => service.ResetAsync(new ResetPasswordRequest("person@example.com", "999999", "Nueva-Clave-1"), "127.0.0.1"));
+        Assert.Equal(AccountError.InvalidCode, first.Error);
+        var second = await Assert.ThrowsAsync<AccountException>(() => service.ResetAsync(new ResetPasswordRequest("person@example.com", "999998", "Nueva-Clave-1"), "127.0.0.1"));
+        Assert.Equal(AccountError.TooManyAttempts, second.Error);
+        Assert.Equal(2, store.SavedAttempts);
+        Assert.Equal(0, store.PasswordChanges);
+    }
+
+    [Fact]
+    public async Task ResetWithTheMailedCodeChangesThePasswordOnce()
+    {
+        var store = new FakeRecoveryAccounts(Guid.NewGuid());
+        var mail = new FakeEmailSender();
+        var service = RecoveryServiceFor(store, mail);
+        await service.RequestAsync(new ForgotPasswordRequest("person@example.com"), "127.0.0.1");
+        var code = System.Text.RegularExpressions.Regex.Match(mail.LastMessage, @"\b[0-9]{6}\b").Value;
+
+        await service.ResetAsync(new ResetPasswordRequest("person@example.com", code, "Nueva-Clave-1"), "127.0.0.1");
+        Assert.Equal(1, store.PasswordChanges);
+        await Assert.ThrowsAsync<AccountException>(() => service.ResetAsync(new ResetPasswordRequest("person@example.com", code, "Nueva-Clave-1"), "127.0.0.1"));
+        Assert.Equal(1, store.PasswordChanges);
     }
 
     [Fact]
@@ -174,14 +227,18 @@ public sealed class GoogleAndRecoveryTests
             .AuthenticateAsync(new GoogleAuthRequest("token") { Phone = "70000000", FirstName = "Ana", LastName = "Paz" }, new[] { "expected" });
 
     private static Task<MessageResponse> RequestRecoveryAsync(FakeRecoveryAccounts accounts) =>
-        new RecoveryService(
-            accounts,
-            new FakeRecoveryTokenGenerator(),
-            new FakeRateLimiter(),
-            new FakeEmailSender(),
-            new FakeLinks(),
-            TimeProvider.System)
+        RecoveryServiceFor(accounts, new FakeEmailSender())
         .RequestAsync(new ForgotPasswordRequest("person@example.com"), "127.0.0.1");
+
+    private static RecoveryService RecoveryServiceFor(FakeRecoveryAccounts accounts, FakeEmailSender mail, int maxAttempts = 5) =>
+        new(
+            accounts,
+            new FakeCodes(),
+            new FakeRateLimiter(),
+            mail,
+            new FakeLinks(),
+            new RecoveryCodeSettings(MaxAttempts: maxAttempts),
+            TimeProvider.System);
 
     private sealed class FakeGoogleValidator(GoogleTokenClaims claims) : IGoogleTokenValidator
     {
@@ -237,24 +294,38 @@ public sealed class GoogleAndRecoveryTests
         public Task<Guid?> FindUserIdByEmailAsync(string normalizedEmail, CancellationToken cancellationToken) =>
             Task.FromResult(userId);
 
-        public Task SaveTokenAsync(PasswordRecoveryToken token, CancellationToken cancellationToken)
+        public int SavedAttempts { get; private set; }
+
+        public int PasswordChanges { get; private set; }
+
+        private PasswordRecoveryToken? Latest { get; set; }
+
+        public Task IssueAsync(PasswordRecoveryToken token, DateTime utcNow, CancellationToken cancellationToken)
         {
             SavedTokens++;
+            Latest = token;
             return Task.CompletedTask;
         }
 
-        public Task<PasswordRecoveryToken?> FindTokenAsync(string tokenHash, CancellationToken cancellationToken) =>
-            Task.FromResult<PasswordRecoveryToken?>(null);
+        public Task<PasswordRecoveryToken?> FindActiveAsync(string normalizedEmail, CancellationToken cancellationToken) =>
+            Task.FromResult(Latest is { UsedAt: null } && Latest.NormalizedEmail == normalizedEmail ? Latest : null);
 
-        public Task SetPasswordAsync(PasswordRecoveryToken claimed, string newPassword, DateTime utcNow, CancellationToken cancellationToken) =>
-            Task.CompletedTask;
+        public Task SaveAttemptAsync(PasswordRecoveryToken token, CancellationToken cancellationToken)
+        {
+            SavedAttempts++;
+            return Task.CompletedTask;
+        }
+
+        public Task SetPasswordAsync(PasswordRecoveryToken claimed, string newPassword, DateTime utcNow, CancellationToken cancellationToken)
+        {
+            PasswordChanges++;
+            return Task.CompletedTask;
+        }
     }
 
-    private sealed class FakeRecoveryTokenGenerator : IRecoveryTokenGenerator
+    private sealed class FakeCodes : IOneTimeCodeGenerator
     {
-        public (string RawToken, string TokenHash) Create() => ("raw", Hash("raw"));
-
-        public string Hash(string rawToken) => "hash-" + rawToken;
+        public string Create() => "246810";
     }
 
     private sealed class FakeRateLimiter : IAccountRateLimiter
@@ -265,13 +336,18 @@ public sealed class GoogleAndRecoveryTests
 
     private sealed class FakeEmailSender : IEmailSender
     {
-        public Task SendAsync(string recipient, string subject, string message, CancellationToken cancellationToken) =>
-            Task.CompletedTask;
+        public string LastMessage { get; private set; } = string.Empty;
+
+        public Task SendAsync(string recipient, string subject, string message, CancellationToken cancellationToken)
+        {
+            LastMessage = message;
+            return Task.CompletedTask;
+        }
     }
 
     private sealed class FakeLinks : IWebLinks
     {
-        public string PasswordReset(string token) => "https://web/restablecer?token=" + token;
+        public string PasswordReset(string email) => "https://web/restablecer?correo=" + email;
 
         public string CreatePassword(string email) => "https://web/crear-contrasena";
     }

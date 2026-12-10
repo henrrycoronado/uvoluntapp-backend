@@ -285,7 +285,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
-    public async Task PasswordResetLinkWorksOnceRevokesEverySessionAndIsAudited()
+    public async Task PasswordResetCodeWorksOnceRevokesEverySessionAndIsAudited()
     {
         using var client = fixture.Client();
         var request = NewRegistration("ucb.edu.bo");
@@ -293,14 +293,16 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
         var verified = await (await VerifyAsync(client, request.Email)).Content.ReadFromJsonAsync<VerifyOtpResponse>();
 
         (await client.PostAsJsonAsync("forgot-password", new { email = request.Email })).EnsureSuccessStatusCode();
-        var link = System.Text.RegularExpressions.Regex.Match(fixture.Mail.Message(request.Email), @"https?://\S+/restablecer\?token=(\S+)");
-        Assert.True(link.Success);
-        var token = Uri.UnescapeDataString(link.Groups[1].Value);
+        Assert.DoesNotContain("token=", fixture.Mail.Message(request.Email));
+        var code = fixture.Mail.Code(request.Email);
+        Assert.Matches("^[0-9]{6}$", code);
+        var wrong = code == "000000" ? "111111" : "000000";
 
-        await AssertProblemAsync(await client.PostAsJsonAsync("reset-password", new { token, newPassword = TestCredentials.TooShort() }), HttpStatusCode.BadRequest);
+        await AssertProblemAsync(await client.PostAsJsonAsync("reset-password", new { email = request.Email, code, newPassword = TestCredentials.TooShort() }), HttpStatusCode.BadRequest);
+        await AssertProblemAsync(await client.PostAsJsonAsync("reset-password", new { email = request.Email, code = wrong, newPassword = Guid.NewGuid().ToString("N") }), HttpStatusCode.UnprocessableEntity);
         var password = Guid.NewGuid().ToString("N");
-        (await client.PostAsJsonAsync("reset-password", new { token, newPassword = password })).EnsureSuccessStatusCode();
-        await AssertProblemAsync(await client.PostAsJsonAsync("reset-password", new { token, newPassword = password }), HttpStatusCode.UnprocessableEntity);
+        (await client.PostAsJsonAsync("reset-password", new { email = request.Email, code, newPassword = password })).EnsureSuccessStatusCode();
+        await AssertProblemAsync(await client.PostAsJsonAsync("reset-password", new { email = request.Email, code, newPassword = password }), HttpStatusCode.UnprocessableEntity);
 
         Assert.False((await client.PostAsJsonAsync("refresh", new { refreshToken = verified!.Tokens!.RefreshToken })).IsSuccessStatusCode);
         Assert.False((await client.PostAsJsonAsync("login", new { request.Email, request.Password })).IsSuccessStatusCode);

@@ -59,9 +59,9 @@ public sealed class AccountVerificationTests(AuthFixture fixture) : IClassFixtur
 
         Assert.False((await person.PostAsJsonAsync("refresh", new { refreshToken = login!.RefreshToken })).IsSuccessStatusCode);
         Assert.False((await person.PostAsJsonAsync("login", new { email = newEmail, password })).IsSuccessStatusCode);
-        var token = Uri.UnescapeDataString(fixture.Mail.Message(newEmail).Split("token=")[1]);
+        var code = fixture.Mail.Code(newEmail);
         var newPassword = TestCredentials.NewValid();
-        (await person.PostAsJsonAsync("reset-password", new { token, newPassword })).EnsureSuccessStatusCode();
+        (await person.PostAsJsonAsync("reset-password", new { email = newEmail, code, newPassword })).EnsureSuccessStatusCode();
         (await person.PostAsJsonAsync("login", new { email = newEmail, password = newPassword })).EnsureSuccessStatusCode();
         await using var db = fixture.Context();
         var user = await db.Users.SingleAsync(u => u.Id == userId);

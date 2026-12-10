@@ -19,10 +19,11 @@ public sealed class UserAdministrationService(
     AccountSuspensionService suspension,
     AuditRecorder audit,
     IUnitOfWork unitOfWork,
-    IRecoveryTokenGenerator tokens,
+    IOneTimeCodeGenerator codes,
     IRecoveryAccountStore recovery,
     IEmailSender mail,
     IWebLinks links,
+    RecoveryCodeSettings recoverySettings,
     TimeProvider clock)
 {
     public async Task<PaginatedItems<UserSummaryResponse>> ListAsync(
@@ -99,9 +100,14 @@ public sealed class UserAdministrationService(
             new Dictionary<string, object?> { ["reason"] = request.Reason.Trim(), ["verified"] = institutional },
             now,
             cancellationToken);
-        var linkToken = tokens.Create();
-        await recovery.SaveTokenAsync(PasswordRecoveryToken.Create(userId, linkToken.TokenHash, now, request.NewEmail), cancellationToken);
-        await mail.SendAsync(request.NewEmail.Trim(), "Recuperación de acceso", $"Recupera tu acceso con este enlace de un uso: {links.PasswordReset(linkToken.RawToken)}", cancellationToken);
+        var code = codes.Create();
+        var newEmail = request.NewEmail.Trim();
+        await recovery.IssueAsync(PasswordRecoveryToken.Create(userId, code, now, newEmail, recoverySettings.ValidityMinutes), now, cancellationToken);
+        await mail.SendAsync(
+            newEmail,
+            "Recuperación de acceso",
+            $"Tu correo de acceso cambió. Para crear tu contraseña usa el código {code}. Vence en {recoverySettings.ValidityMinutes} minutos y sirve una sola vez. Ingrésalo en {links.PasswordReset(newEmail)}.",
+            cancellationToken);
     }
 
     public async Task SuspendAsync(
