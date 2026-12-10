@@ -10,6 +10,11 @@ RUN dotnet publish "src/Uvoluntapp.Backend/Uvoluntapp.Backend.csproj" -c Release
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 
+# Parches de seguridad del sistema base publicados después de la imagen (escaneo Trivy del CI).
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY --from=build /app/publish .
 RUN chown -R app:app /app
 
