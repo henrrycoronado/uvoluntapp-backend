@@ -338,11 +338,12 @@ paths:
   /auth/forgot-password:
     post:
       tags: [Auth]
-      summary: Solicitar enlace de recuperación de contraseña
+      summary: Solicitar código OTP de recuperación de contraseña
       description: |
-        Envía un enlace a la web (`WEB_BASE_URL/restablecer?token=...`) de un solo uso, válido 30 min.
-        Respuesta no reveladora. Límites por cuenta e IP.
-        SCRUM-105.
+        Envía al correo un código OTP de seis dígitos, de un solo uso, con vigencia (`PASSWORD_RESET_CODE_MINUTES`, 10 min por defecto)
+        e intentos (`PASSWORD_RESET_CODE_MAX_ATTEMPTS`, 5 por defecto) configurables. Pedir un código nuevo invalida el anterior.
+        Respuesta idéntica exista o no la cuenta. Límites por cuenta e IP.
+        PUCB-105 (HU-M1-09).
       operationId: forgotPassword
       security: []
       requestBody:
@@ -364,10 +365,12 @@ paths:
   /auth/reset-password:
     post:
       tags: [Auth]
-      summary: Restablecer contraseña con token de recuperación
+      summary: Restablecer contraseña con el código OTP
       description: |
-        Token de un solo uso, válido 30 min. Revoca todas las sesiones activas y queda auditado.
-        SCRUM-105.
+        Valida el código del correo y la contraseña nueva antes de reemplazar la actual. Revoca todas las sesiones activas
+        y se audita como PASSWORD_RESET. Códigos repetidos, caducados o incorrectos se rechazan (422) y los fallos suman
+        al bloqueo (429). Límites por cuenta e IP.
+        PUCB-105 (HU-M1-09).
       operationId: resetPassword
       security: []
       requestBody:
@@ -387,6 +390,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
 
   /auth/resend-otp:
     post:
@@ -3200,16 +3205,21 @@ components:
     ResetPasswordRequest:
       type: object
       properties:
-        token:
+        email:
           type: string
-          description: Token de un solo uso del enlace de recuperación
+          format: email
+        code:
+          type: string
+          pattern: '^[0-9]{6}$'
+          description: Código OTP de seis dígitos enviado al correo
         newPassword:
           type: string
           format: password
           minLength: 8
           maxLength: 128
       required:
-        - token
+        - email
+        - code
         - newPassword
 
     ResendOtpRequest:

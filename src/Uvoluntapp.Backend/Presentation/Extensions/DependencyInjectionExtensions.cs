@@ -16,6 +16,7 @@ using Uvoluntapp.Backend.Application.Services.Authorization;
 using Uvoluntapp.Backend.Application.Services.Common;
 using Uvoluntapp.Backend.Application.Services.Profiles;
 using Uvoluntapp.Backend.Application.Services.Programs;
+using Uvoluntapp.Backend.Domain.Entities.Accounts;
 using Uvoluntapp.Backend.Infrastructure.Auth;
 using Uvoluntapp.Backend.Infrastructure.Email;
 using Uvoluntapp.Backend.Infrastructure.Identity;
@@ -64,7 +65,9 @@ public static class DependencyInjectionExtensions
         services.AddSingleton<SessionTokens>();
         services.AddSingleton<RegistrationProof>();
         services.AddSingleton<IOneTimeCodeGenerator, OneTimeCodeGenerator>();
-        services.AddSingleton<IRecoveryTokenGenerator, RecoveryTokenGenerator>();
+        services.AddSingleton(new RecoveryCodeSettings(
+            configuration.GetValue("PASSWORD_RESET_CODE_MINUTES", PasswordRecoveryToken.DefaultValidityMinutes),
+            configuration.GetValue("PASSWORD_RESET_CODE_MAX_ATTEMPTS", PasswordRecoveryToken.DefaultMaxAttempts)));
         services.AddHttpClient<IEmailSender, RegistrationEmailSender>();
         services.AddHttpClient<IGoogleTokenValidator, GoogleTokenValidator>();
 

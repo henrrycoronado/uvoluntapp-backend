@@ -126,7 +126,7 @@ public sealed class AuthController(
     [HttpPost("reset-password")]
     [AllowAnonymous]
     public Task<MessageResponse> ResetPassword(ResetPasswordRequest request, CancellationToken cancellationToken) =>
-        recovery.ResetAsync(request, cancellationToken);
+        recovery.ResetAsync(request, ClientIp(), cancellationToken);
 
     private string ClientIp() => HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 }

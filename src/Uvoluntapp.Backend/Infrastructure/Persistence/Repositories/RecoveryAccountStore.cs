@@ -15,16 +15,30 @@ public sealed class RecoveryAccountStore(AppDbContext db, UserManager<AppUser> u
     public Task<Guid?> FindUserIdByEmailAsync(string normalizedEmail, CancellationToken cancellationToken) =>
         db.Users.Where(u => u.NormalizedEmail == normalizedEmail).Select(u => (Guid?)u.Id).FirstOrDefaultAsync(cancellationToken);
 
-    public async Task SaveTokenAsync(PasswordRecoveryToken token, CancellationToken cancellationToken)
+    public async Task IssueAsync(PasswordRecoveryToken token, DateTime utcNow, CancellationToken cancellationToken)
     {
+        var previous = await db.PasswordRecoveryTokens
+            .Where(t => t.UserId == token.UserId && t.UsedAt == null)
+            .ToListAsync(cancellationToken);
+        foreach (var old in previous)
+        {
+            old.TryConsume(utcNow);
+        }
+
         await db.PasswordRecoveryTokens.AddAsync(token, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
     }
 
-    public Task<PasswordRecoveryToken?> FindTokenAsync(string tokenHash, CancellationToken cancellationToken) =>
-        db.PasswordRecoveryTokens.FirstOrDefaultAsync(
-            t => t.TokenHash == tokenHash && (t.NormalizedEmail == null || db.Users.Any(u => u.Id == t.UserId && u.NormalizedEmail == t.NormalizedEmail)),
-            cancellationToken);
+    public Task<PasswordRecoveryToken?> FindActiveAsync(string normalizedEmail, CancellationToken cancellationToken) =>
+        db.PasswordRecoveryTokens
+            .Where(t => t.NormalizedEmail == normalizedEmail
+                && t.UsedAt == null
+                && db.Users.Any(u => u.Id == t.UserId && u.NormalizedEmail == normalizedEmail))
+            .OrderByDescending(t => t.ExpiresAt)
+            .FirstOrDefaultAsync(cancellationToken);
+
+    public Task SaveAttemptAsync(PasswordRecoveryToken token, CancellationToken cancellationToken) =>
+        db.SaveChangesAsync(cancellationToken);
 
     public async Task SetPasswordAsync(PasswordRecoveryToken claimed, string newPassword, DateTime utcNow, CancellationToken cancellationToken)
     {

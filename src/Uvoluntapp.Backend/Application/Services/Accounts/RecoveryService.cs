@@ -3,18 +3,20 @@ using Uvoluntapp.Backend.Application.Exceptions.Accounts;
 using Uvoluntapp.Backend.Application.Interfaces.Accounts;
 using Uvoluntapp.Backend.Application.Interfaces.Common;
 using Uvoluntapp.Backend.Domain.Entities.Accounts;
+using Uvoluntapp.Backend.Domain.Utils.Enums;
 
 namespace Uvoluntapp.Backend.Application.Services.Accounts;
 
 public sealed class RecoveryService(
     IRecoveryAccountStore accounts,
-    IRecoveryTokenGenerator tokens,
+    IOneTimeCodeGenerator codes,
     IAccountRateLimiter limits,
     IEmailSender emailSender,
     IWebLinks links,
+    RecoveryCodeSettings settings,
     TimeProvider clock)
 {
-    private const string GenericMessage = "Si la cuenta existe, recibirás un enlace de recuperación.";
+    private const string GenericMessage = "Si la cuenta existe, recibirás un código de recuperación en tu correo.";
 
     public async Task<MessageResponse> RequestAsync(
         ForgotPasswordRequest request,
@@ -27,14 +29,16 @@ public sealed class RecoveryService(
         var userId = await accounts.FindUserIdByEmailAsync(email, cancellationToken);
         if (userId is not null)
         {
-            var generated = tokens.Create();
-            await accounts.SaveTokenAsync(
-                PasswordRecoveryToken.Create(userId.Value, generated.TokenHash, clock.GetUtcNow().UtcDateTime, email),
+            var now = clock.GetUtcNow().UtcDateTime;
+            var code = codes.Create();
+            await accounts.IssueAsync(
+                PasswordRecoveryToken.Create(userId.Value, code, now, email, settings.ValidityMinutes),
+                now,
                 cancellationToken);
             await emailSender.SendAsync(
                 request.Email.Trim(),
-                "Recuperación de contraseña",
-                $"Usa este enlace para crear una contraseña nueva. Vence en 30 minutos y sirve una sola vez: {links.PasswordReset(generated.RawToken)}",
+                "Código de recuperación de contraseña",
+                $"Tu código para crear una contraseña nueva es {code}. Vence en {settings.ValidityMinutes} minutos y sirve una sola vez. Ingrésalo en {links.PasswordReset(request.Email.Trim())}. Si no lo pediste, ignora este correo.",
                 cancellationToken);
         }
 
@@ -43,18 +47,26 @@ public sealed class RecoveryService(
 
     public async Task<MessageResponse> ResetAsync(
         ResetPasswordRequest request,
+        string ipAddress,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
-        var hash = tokens.Hash(request.Token);
-        var token = await accounts.FindTokenAsync(hash, cancellationToken);
-        if (token is null || !token.TryConsume(clock.GetUtcNow().UtcDateTime))
+        var email = request.Email.Trim().ToUpperInvariant();
+        await limits.CheckAsync("password-reset", email, ipAddress, cancellationToken);
+        var token = await accounts.FindActiveAsync(email, cancellationToken)
+            ?? throw new AccountException(AccountError.InvalidCode);
+        var now = clock.GetUtcNow().UtcDateTime;
+        var result = token.Verify(request.Code.Trim(), now, settings.MaxAttempts);
+        if (!result.IsValid)
         {
-            throw new AccountException(AccountError.InvalidCode);
+            await accounts.SaveAttemptAsync(token, cancellationToken);
+            throw new AccountException(result.RejectionReason == OneTimeCodeRejectionReason.ATTEMPTS_EXHAUSTED
+                ? AccountError.TooManyAttempts
+                : AccountError.InvalidCode);
         }
 
-        // Revoca todas las sesiones de la cuenta y deja el evento en la auditoría.
-        await accounts.SetPasswordAsync(token, request.NewPassword, clock.GetUtcNow().UtcDateTime, cancellationToken);
+        // Valida la contraseña nueva, revoca todas las sesiones y deja el evento en la auditoría.
+        await accounts.SetPasswordAsync(token, request.NewPassword, now, cancellationToken);
         return new MessageResponse { Message = "Contraseña restablecida. Inicia sesión con la nueva." };
     }
 }

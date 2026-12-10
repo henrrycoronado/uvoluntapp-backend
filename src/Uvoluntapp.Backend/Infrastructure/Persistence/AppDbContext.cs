@@ -86,7 +86,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
             token.ToTable("password_recovery_tokens");
             token.HasKey(t => t.Id);
             token.Property(t => t.UsedAt).IsConcurrencyToken();
-            token.HasIndex(t => t.TokenHash).IsUnique();
+            token.HasIndex(t => t.NormalizedEmail);
             token.HasOne<AppUser>().WithMany().HasForeignKey(t => t.UserId);
         });
         model.Entity<PendingEmailVerificationRecord>(pending =>
