@@ -14,6 +14,7 @@ namespace Uvoluntapp.Backend.Tests.Integration;
 
 [Trait("Module", "Core")]
 [Trait("Layer", "Integration")]
+[Trait("HU", "Transversal")]
 public sealed class SchemaConstraintTests(PostgresFixture fixture) : IClassFixture<PostgresFixture>
 {
     [Fact]

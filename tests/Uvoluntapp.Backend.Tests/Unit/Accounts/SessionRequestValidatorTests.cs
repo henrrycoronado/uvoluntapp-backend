@@ -10,6 +10,7 @@ namespace Uvoluntapp.Backend.Tests.Unit.Accounts;
 
 [Trait("Module", "M1")]
 [Trait("Layer", "Unit")]
+[Trait("HU", "HU-M1-02")]
 public class SessionRequestValidatorTests
 {
     [Fact]

@@ -7,6 +7,7 @@ namespace Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension;
 
 [Trait("Module", "M1")]
 [Trait("Layer", "Unit")]
+[Trait("HU", "HU-M1-07")]
 public class AccountStatusTransitionsTests
 {
     [Fact]

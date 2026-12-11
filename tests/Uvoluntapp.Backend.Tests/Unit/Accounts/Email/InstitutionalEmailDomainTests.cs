@@ -5,6 +5,7 @@ namespace Uvoluntapp.Backend.Tests.Unit.Accounts.Email;
 
 [Trait("Module", "M1")]
 [Trait("Layer", "Unit")]
+[Trait("HU", "HU-M1-13")]
 public class InstitutionalEmailDomainTests
 {
     [Theory]

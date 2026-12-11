@@ -25,6 +25,7 @@ namespace Uvoluntapp.Backend.Tests.Integration.Accounts;
 public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixture>
 {
     [Fact]
+    [Trait("HU", "HU-M1-01")]
     public async Task InstitutionalRegistrationCreatesOneSessionAndAUsedCodeCannotBeReplayed()
     {
         using var client = fixture.Client();
@@ -52,6 +53,8 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-01")]
+    [Trait("HU", "HU-M1-12")]
     public async Task ExternalRegistrationRequiresMailboxProofAndCreatesOneApprovalWithAllFields()
     {
         using var client = fixture.Client();
@@ -82,6 +85,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-02")]
     public async Task ConcurrentRefreshHasOneWinnerAndLogoutRevokesOnlyItsSession()
     {
         using var client = fixture.Client();
@@ -113,6 +117,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-01")]
     public async Task FiveWrongOtpsExhaustTheCodeAndResendStartsANewChallenge()
     {
         using var client = fixture.Client();
@@ -132,6 +137,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
+    [Trait("HU", "HU-M1-02")]
     public async Task SixthLoginIsLimitedIndependentlyByEmailAndIp(bool commonEmail)
     {
         using var shared = fixture.Client();
@@ -147,6 +153,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-02")]
     public async Task FailedLoginsAccumulateInIdentityAndLockOutTheAccount()
     {
         using var client = fixture.Client();
@@ -168,6 +175,8 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-02")]
+    [Trait("HU", "HU-M1-07")]
     public async Task ExpiredOrSuspendedSessionsCannotBeRenewed()
     {
         using var client = fixture.Client();
@@ -192,6 +201,8 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-01")]
+    [Trait("HU", "HU-M1-09")]
     public async Task OtpExpiresInTenMinutesAndUnknownAddressesHaveTheSameFailureBudget()
     {
         using var client = fixture.Client();
@@ -213,6 +224,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-02")]
     public async Task RateWindowAdmitsAttemptsAgainAfterExpiry()
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
@@ -240,6 +252,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-01")]
     public async Task InvalidBodyReturnsValidationProblemDetails()
     {
         using var client = fixture.Client();
@@ -249,6 +262,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-08")]
     public async Task GoogleAccountWithoutPasswordProvesItsMailboxOnceToCreateOne()
     {
         using var client = fixture.Client();
@@ -271,6 +285,8 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-08")]
+    [Trait("HU", "HU-M1-12")]
     public async Task PendingGoogleAccountCreatesItsPasswordWithoutASession()
     {
         using var client = fixture.Client();
@@ -287,6 +303,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-09")]
     public async Task PasswordResetCodeWorksOnceRevokesEverySessionAndIsAudited()
     {
         using var client = fixture.Client();
@@ -315,6 +332,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-01")]
     public async Task RegistrationStoresThePhoneInTheProfile()
     {
         using var client = fixture.Client();
@@ -327,6 +345,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-01")]
     public async Task PreRegisteredInstitutionalAccountIsClaimedKeepingItsProfile()
     {
         using var client = fixture.Client();
@@ -361,6 +380,8 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-01")]
+    [Trait("HU", "HU-M1-08")]
     public async Task RegisteringTheEmailOfAGoogleAccountSendsTheCodeToCreateItsPassword()
     {
         using var client = fixture.Client();
@@ -378,6 +399,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-05")]
     public async Task ProfileUpdateRejectsFieldsOverTheLimitWithProblemDetails()
     {
         using var client = fixture.Client();
@@ -392,6 +414,8 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-05")]
+    [Trait("HU", "HU-M1-13")]
     public async Task ProfileAndAccessEmailChangesAreAuditedAndTheEmailChangeRevokesSessions()
     {
         using var client = fixture.Client();
@@ -414,6 +438,7 @@ public sealed class AuthFlowTests(AuthFixture fixture) : IClassFixture<AuthFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-12")]
     public async Task RejectedAccountSeesWhenItCanReapplyAndReappliesKeepingTheHistory()
     {
         using var client = fixture.Client();

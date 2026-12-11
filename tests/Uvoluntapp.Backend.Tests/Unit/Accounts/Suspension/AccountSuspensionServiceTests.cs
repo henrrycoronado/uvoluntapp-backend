@@ -11,6 +11,7 @@ namespace Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension;
 
 [Trait("Module", "M1")]
 [Trait("Layer", "Unit")]
+[Trait("HU", "HU-M1-07")]
 public class AccountSuspensionServiceTests
 {
     private static readonly DateTime _now = new(2026, 11, 19, 12, 0, 0, DateTimeKind.Utc);

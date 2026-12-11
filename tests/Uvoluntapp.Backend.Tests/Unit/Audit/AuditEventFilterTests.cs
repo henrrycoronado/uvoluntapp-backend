@@ -6,6 +6,7 @@ namespace Uvoluntapp.Backend.Tests.Unit.Audit;
 
 [Trait("Module", "Core")]
 [Trait("Layer", "Unit")]
+[Trait("HU", "HU-M1-06")]
 public class AuditEventFilterTests
 {
     [Fact]

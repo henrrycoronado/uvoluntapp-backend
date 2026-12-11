@@ -20,6 +20,7 @@ namespace Uvoluntapp.Backend.Tests.Unit;
 public sealed class GoogleAndRecoveryTests
 {
     [Fact]
+    [Trait("HU", "HU-M1-08")]
     public async Task RejectsAnAudienceNotInTheConfiguredList()
     {
         var validator = new FakeGoogleValidator(new("sub", "a@example.com", true, "wrong", null));
@@ -32,6 +33,7 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-08")]
     public async Task RejectsAnUnverifiedGoogleEmail()
     {
         var validator = new FakeGoogleValidator(new("sub", "a@example.com", false, "expected", null));
@@ -44,6 +46,7 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-08")]
     public void AllowsLinkingOnlyWhenBothEmailsAreVerified()
     {
         var identity = new GoogleIdentity("sub", "a@example.com", true, null);
@@ -57,6 +60,8 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-08")]
+    [Trait("HU", "HU-M1-12")]
     public async Task FirstExternalLoginIsPendingApproval()
     {
         var accounts = new FakeGoogleAccounts();
@@ -69,6 +74,7 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-08")]
     public async Task InstitutionalHostedDomainIsActive()
     {
         var accounts = new FakeGoogleAccounts();
@@ -81,6 +87,7 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-09")]
     public void RecoveryCodeExpiresAndCannotBeReused()
     {
         var issuedAt = new DateTime(2026, 11, 19, 8, 0, 0, DateTimeKind.Utc);
@@ -93,6 +100,7 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-09")]
     public void RecoveryCodeValidityIsConfigurable()
     {
         var issuedAt = new DateTime(2026, 11, 19, 8, 0, 0, DateTimeKind.Utc);
@@ -103,6 +111,7 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-09")]
     public void WrongRecoveryCodesAddUpToLockout()
     {
         var issuedAt = new DateTime(2026, 11, 19, 8, 0, 0, DateTimeKind.Utc);
@@ -116,6 +125,7 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-09")]
     public async Task ResetRejectsWrongCodesSavesAttemptsAndLocksOut()
     {
         var store = new FakeRecoveryAccounts(Guid.NewGuid());
@@ -131,6 +141,7 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-09")]
     public async Task ResetWithTheMailedCodeChangesThePasswordOnce()
     {
         var store = new FakeRecoveryAccounts(Guid.NewGuid());
@@ -146,6 +157,7 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-09")]
     public async Task RecoveryResponseIsIdenticalWhetherAccountExists()
     {
         var known = new FakeRecoveryAccounts(Guid.NewGuid());
@@ -159,6 +171,7 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-08")]
     public async Task InstitutionalGoogleAccountOpensASession()
     {
         var issuer = new FakeSessionIssuer();
@@ -174,6 +187,7 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-08")]
     public async Task InstitutionalGoogleSignupRequiresContactDataBeforeIssuingSession()
     {
         var issuer = new FakeSessionIssuer();
@@ -185,6 +199,8 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-08")]
+    [Trait("HU", "HU-M1-12")]
     public async Task NewExternalGoogleAccountWaitsForApprovalWithoutSession()
     {
         var issuer = new FakeSessionIssuer();
@@ -200,6 +216,8 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-08")]
+    [Trait("HU", "HU-M1-12")]
     public async Task NewExternalGoogleAccountAsksForApprovalDataWithGoogleNames()
     {
         var response = await AuthenticateAsync(
@@ -212,6 +230,7 @@ public sealed class GoogleAndRecoveryTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-08")]
     public async Task InstitutionalGoogleAccountNeedsNoApprovalData()
     {
         var response = await AuthenticateAsync(

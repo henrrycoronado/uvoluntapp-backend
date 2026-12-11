@@ -841,6 +841,12 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: La contraseña actual no es correcta (code INVALID_PASSWORD). La sesión sigue vigente.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '409':
           $ref: '#/components/responses/Conflict'
         '422':

@@ -7,6 +7,7 @@ namespace Uvoluntapp.Backend.Tests.Integration;
 
 [Trait("Module", "M2")]
 [Trait("Layer", "Integration")]
+[Trait("HU", "HU-M2-14")]
 public sealed class AcademicPeriodClosureTests(PostgresFixture fixture) : IClassFixture<PostgresFixture>
 {
     [Fact]

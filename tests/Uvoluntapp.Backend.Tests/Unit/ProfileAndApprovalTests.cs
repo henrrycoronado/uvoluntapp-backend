@@ -14,6 +14,7 @@ namespace Uvoluntapp.Backend.Tests.Unit;
 public sealed class ProfileAndApprovalTests
 {
     [Fact]
+    [Trait("HU", "HU-M1-05")]
     public void OwnerCanUpdateAllowedProfileFields()
     {
         var userId = Guid.NewGuid();
@@ -42,6 +43,7 @@ public sealed class ProfileAndApprovalTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-05")]
     public void ThirdPartyCannotUpdateProfile()
     {
         var profile = new Profile { UserId = Guid.NewGuid() };
@@ -55,6 +57,7 @@ public sealed class ProfileAndApprovalTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-05")]
     public void ProfileRejectsFieldNotAllowedByRole()
     {
         var userId = Guid.NewGuid();
@@ -69,6 +72,7 @@ public sealed class ProfileAndApprovalTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-05")]
     public void ProfileNeverUpdatesEmail()
     {
         var userId = Guid.NewGuid();
@@ -83,6 +87,7 @@ public sealed class ProfileAndApprovalTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-12")]
     public void OnlyActiveGlobalAdminCanApprove()
     {
         var actorId = Guid.NewGuid();
@@ -106,6 +111,7 @@ public sealed class ProfileAndApprovalTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-12")]
     public void RejectionRequiresReason()
     {
         var actorId = Guid.NewGuid();
@@ -123,6 +129,7 @@ public sealed class ProfileAndApprovalTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-12")]
     public void RejectedRequestCanBeResubmittedTheFollowingDayAndHistoryRemains()
     {
         var actorId = Guid.NewGuid();

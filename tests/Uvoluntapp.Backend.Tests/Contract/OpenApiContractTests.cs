@@ -17,6 +17,7 @@ namespace Uvoluntapp.Backend.Tests.Contract;
 /// </summary>
 [Trait("Module", "Core")]
 [Trait("Layer", "Contract")]
+[Trait("HU", "Transversal")]
 public sealed partial class OpenApiContractTests
 {
     private const string BasePath = "api/v1";

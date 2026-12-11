@@ -9,6 +9,8 @@ namespace Uvoluntapp.Backend.Tests.Unit.Authorization;
 
 [Trait("Module", "M1")]
 [Trait("Layer", "Unit")]
+[Trait("HU", "HU-M1-03")]
+[Trait("HU", "HU-M1-04")]
 public class RoleAssignmentAuthorizationTests
 {
     private readonly ContextAuthorizationService _authorization = new();

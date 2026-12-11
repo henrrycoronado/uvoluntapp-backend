@@ -16,6 +16,7 @@ namespace Uvoluntapp.Backend.Tests.Integration;
 
 [Trait("Module", "Core")]
 [Trait("Layer", "Integration")]
+[Trait("HU", "Transversal")]
 public sealed class EnumPersistenceTests(PostgresFixture fixture) : IClassFixture<PostgresFixture>
 {
     [Fact]
