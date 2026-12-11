@@ -108,6 +108,14 @@ public sealed class AdminGrantService(
         var now = clock.GetUtcNow().UtcDateTime;
         var approval = new AdminGrantApproval { RequestId = requestId, AdminId = actorId, ApprovedAt = now };
         await grants.AddApprovalAsync(approval, cancellationToken);
+        await audit.RecordAsync(
+            actorId,
+            "ADMIN_GRANT_APPROVED",
+            "ADMIN_GRANT",
+            requestId,
+            new Dictionary<string, object?> { ["beneficiaryId"] = request.BeneficiaryId },
+            now,
+            cancellationToken);
 
         var approvers = approvals.Select(a => a.AdminId).Append(actorId).Distinct().ToList();
         if (approvers.Count >= AdminGrantPolicy.MinimumActiveAdmins)
@@ -154,6 +162,16 @@ public sealed class AdminGrantService(
         request.Status = AdminGrantStatus.REJECTED;
         request.RejectionReason = reason.Trim();
         request.ResolvedAt = now;
+
+        // El rechazo es un cambio administrativo: queda quién lo resolvió y por qué (HU-M1-06).
+        await audit.RecordAsync(
+            actorId,
+            "ADMIN_GRANT_REJECTED",
+            "ADMIN_GRANT",
+            requestId,
+            new Dictionary<string, object?> { ["beneficiaryId"] = request.BeneficiaryId, ["reason"] = request.RejectionReason },
+            now,
+            cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return await ToResponseAsync(request, cancellationToken);
     }
