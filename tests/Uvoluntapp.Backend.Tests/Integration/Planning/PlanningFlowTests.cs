@@ -23,7 +23,7 @@ namespace Uvoluntapp.Backend.Tests.Integration.Planning;
 /// <summary>Matriz de acceso y flujos de M2 contra la API real (SCRUM-45 a 54, 103, 122, 123).</summary>
 [Trait("Module", "M2")]
 [Trait("Layer", "Integration")]
-public sealed class PlanningFlowTests(AuthFixture fixture) : IClassFixture<AuthFixture>
+public sealed partial class PlanningFlowTests(AuthFixture fixture) : IClassFixture<AuthFixture>
 {
     [Fact]
     public async Task ProgramsFollowTheRoleMatrix()
