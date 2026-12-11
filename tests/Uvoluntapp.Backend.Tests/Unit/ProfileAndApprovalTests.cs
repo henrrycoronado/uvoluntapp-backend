@@ -9,6 +9,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Unit;
 
+[Trait("Module", "M1")]
+[Trait("Layer", "Unit")]
 public sealed class ProfileAndApprovalTests
 {
     [Fact]

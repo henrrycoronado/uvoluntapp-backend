@@ -6,6 +6,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Unit;
 
+[Trait("Module", "Core")]
+[Trait("Layer", "Unit")]
 public sealed class ImageProcessorTests
 {
     [Fact]

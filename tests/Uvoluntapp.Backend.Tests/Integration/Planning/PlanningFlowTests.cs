@@ -21,6 +21,8 @@ using Xunit;
 namespace Uvoluntapp.Backend.Tests.Integration.Planning;
 
 /// <summary>Matriz de acceso y flujos de M2 contra la API real (SCRUM-45 a 54, 103, 122, 123).</summary>
+[Trait("Module", "M2")]
+[Trait("Layer", "Integration")]
 public sealed class PlanningFlowTests(AuthFixture fixture) : IClassFixture<AuthFixture>
 {
     [Fact]
@@ -195,6 +197,8 @@ public sealed class PlanningFlowTests(AuthFixture fixture) : IClassFixture<AuthF
     }
 
     [Fact]
+
+    [Trait("Module", "M4")]
     public async Task LastSeatIsAtomicAndCancellationReleasesOnlyItsOwnSeat()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);
@@ -221,6 +225,8 @@ public sealed class PlanningFlowTests(AuthFixture fixture) : IClassFixture<AuthF
     }
 
     [Fact]
+
+    [Trait("Module", "M4")]
     public async Task GroupEnrollmentChecksEveryActiveIntervalAndAllowsAdjacentSlots()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);
@@ -295,6 +301,8 @@ public sealed class PlanningFlowTests(AuthFixture fixture) : IClassFixture<AuthF
     }
 
     [Fact]
+
+    [Trait("Module", "M4")]
     public async Task ZeroCapacityRejectsWithoutRecordingAnEnrollment()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);

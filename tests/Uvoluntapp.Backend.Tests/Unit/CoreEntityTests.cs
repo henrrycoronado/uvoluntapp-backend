@@ -7,6 +7,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Unit;
 
+[Trait("Module", "M2")]
+[Trait("Layer", "Unit")]
 public class CoreEntityTests
 {
     private static readonly DateTime _now = new(2026, 11, 19, 12, 0, 0, DateTimeKind.Utc);

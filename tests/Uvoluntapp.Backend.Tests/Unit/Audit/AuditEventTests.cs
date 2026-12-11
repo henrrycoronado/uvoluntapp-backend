@@ -7,6 +7,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Unit.Audit;
 
+[Trait("Module", "Core")]
+[Trait("Layer", "Unit")]
 public class AuditEventTests
 {
     [Fact]

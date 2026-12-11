@@ -14,6 +14,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Integration.Accounts;
 
+[Trait("Module", "M1")]
+[Trait("Layer", "Integration")]
 public sealed class FounderAdminsTests(AuthFixture fixture) : IClassFixture<AuthFixture>
 {
     [Fact]

@@ -9,6 +9,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Unit.Audit;
 
+[Trait("Module", "Core")]
+[Trait("Layer", "Unit")]
 public class AuditRecorderTests
 {
     private static readonly DateTime _now = new(2026, 11, 19, 12, 0, 0, DateTimeKind.Utc);

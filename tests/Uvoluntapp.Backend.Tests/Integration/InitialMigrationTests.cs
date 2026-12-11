@@ -6,6 +6,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Integration;
 
+[Trait("Module", "Core")]
+[Trait("Layer", "Integration")]
 public sealed class InitialMigrationTests(PostgresFixture fixture) : IClassFixture<PostgresFixture>
 {
     private static readonly string[] _expectedTables =

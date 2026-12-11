@@ -1,8 +1,13 @@
 #!/bin/sh
-echo "🔨 Verificando compilación..."
-dotnet build --no-incremental -c Release
-if [ $? -ne 0 ]; then
+# Compilación y pruebas unitarias antes de enviar la rama (informe 3.3.3).
+echo "🔨 Compilando..."
+if ! dotnet build Uvoluntapp.Backend.slnx -c Release; then
   echo "❌ El proyecto no compila. Corrige antes de hacer push."
   exit 1
 fi
-echo "✅ Build exitoso."
+echo "🧪 Pruebas unitarias y de contrato..."
+if ! dotnet test Uvoluntapp.Backend.slnx -c Release --no-build --filter "Layer=Unit|Layer=Contract" --logger "console;verbosity=minimal"; then
+  echo "❌ Fallan pruebas unitarias o de contrato."
+  exit 1
+fi
+echo "✅ Listo para enviar."

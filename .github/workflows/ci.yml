@@ -1,0 +1,152 @@
+# Integración continua (informe 3.3.3, Figura 3.4).
+# Se ejecuta en cada pull request hacia develop y hacia main, y la CD la reutiliza sobre el commit que entrega.
+# Etapas: setup -> lint | build | audit -> test-unit | test-integration | contract -> ci-gate.
+# ci-gate es el único control requerido por la protección de develop y main.
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_VERSION: 10.0.x
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  SOLUTION: Uvoluntapp.Backend.slnx
+
+jobs:
+  setup:
+    name: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          cache: true
+          cache-dependency-path: '**/*.csproj'
+      - name: Restaurar dependencias
+        run: dotnet restore ${{ env.SOLUTION }}
+
+  lint:
+    name: lint
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          cache: true
+          cache-dependency-path: '**/*.csproj'
+      - run: dotnet restore ${{ env.SOLUTION }}
+      - name: Formato y estilo
+        run: dotnet format ${{ env.SOLUTION }} --verify-no-changes --no-restore
+      - name: Analizadores (StyleCop y Roslynator) sin advertencias
+        run: dotnet build ${{ env.SOLUTION }} -c Release --no-restore -warnaserror
+
+  build:
+    name: build
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          cache: true
+          cache-dependency-path: '**/*.csproj'
+      - run: dotnet restore ${{ env.SOLUTION }}
+      - name: Compilar
+        run: dotnet build ${{ env.SOLUTION }} -c Release --no-restore
+
+  audit:
+    name: audit
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          cache: true
+          cache-dependency-path: '**/*.csproj'
+      - run: dotnet restore ${{ env.SOLUTION }}
+      - name: Dependencias sin vulnerabilidades altas o críticas
+        run: |
+          dotnet list ${{ env.SOLUTION }} package --vulnerable --include-transitive | tee audit.txt
+          if grep -qE '\b(High|Critical)\b' audit.txt; then
+            echo "::error::Hay dependencias con vulnerabilidades altas o críticas."
+            exit 1
+          fi
+
+  test-unit:
+    name: test-unit
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          cache: true
+          cache-dependency-path: '**/*.csproj'
+      - name: Pruebas unitarias
+        run: dotnet test ${{ env.SOLUTION }} -c Release --filter "Layer=Unit" --logger "trx;LogFileName=unit.trx" --results-directory test-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-unit-results
+          path: test-results
+
+  test-integration:
+    name: test-integration
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          cache: true
+          cache-dependency-path: '**/*.csproj'
+      - name: Pruebas de integración (PostgreSQL efímero con Testcontainers)
+        run: dotnet test ${{ env.SOLUTION }} -c Release --filter "Layer=Integration" --logger "trx;LogFileName=integration.trx" --results-directory test-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-integration-results
+          path: test-results
+
+  contract:
+    name: contract
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          cache: true
+          cache-dependency-path: '**/*.csproj'
+      - name: El contrato registrado coincide con los controladores
+        run: dotnet test ${{ env.SOLUTION }} -c Release --filter "Layer=Contract"
+
+  ci-gate:
+    name: ci-gate
+    if: always()
+    needs: [setup, lint, build, audit, test-unit, test-integration, contract]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Todos los trabajos terminaron con éxito
+        run: |
+          echo '${{ toJSON(needs) }}' | jq -e 'to_entries | all(.value.result == "success")' > /dev/null \
+            || { echo "::error::Algún trabajo de la CI falló o se canceló."; exit 1; }

@@ -7,6 +7,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Unit.Authorization;
 
+[Trait("Module", "M1")]
+[Trait("Layer", "Unit")]
 public class RoleAssignmentAuthorizationTests
 {
     private readonly ContextAuthorizationService _authorization = new();
