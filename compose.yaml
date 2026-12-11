@@ -1,16 +1,21 @@
-# Entorno local de Uvoluntapp: PostgreSQL 16, Redis y Mailpit.
+# Entorno local completo de Uvoluntapp (desarrollo y pruebas manuales).
 #
-# Puertos publicados en localhost (sobrescribibles desde .env):
-#   - PostgreSQL: 5432  (POSTGRES_PORT)
-#   - Redis:      6379  (REDIS_PORT)
-#   - API:        http://localhost:5207 (API_PORT)
-#   - Mailpit:    SMTP 1025 (MAILPIT_SMTP_PORT) y UI http://localhost:8025 (MAILPIT_UI_PORT)
+#   docker compose up -d --build     levanta todo: PostgreSQL, Redis, Mailpit, API y web
+#   docker compose ps                estado de los servicios
+#   docker compose logs -f api       registros de un servicio
+#   docker compose down              baja todo al terminar (los datos quedan en los volúmenes)
 #
-# Uso:
-#   docker compose up -d postgres redis mailpit     -> servicios para correr la API con dotnet run
-#   docker compose up -d --build                     -> además la API en contenedor
-#   docker compose --profile web up -d --build       -> además el portal web (repo hermano ../uvoluntapp-web)
-#   docker compose --profile web down                -> bajar todo al terminar (los datos quedan en los volúmenes)
+# Solo los servicios de apoyo, para correr la API con dotnet run o la web con npm run dev:
+#   docker compose up -d postgres redis mailpit
+#
+# Accesos (puertos sobrescribibles desde .env):
+#   API       http://localhost:5207   (API_PORT)        la app móvil llega con: adb reverse tcp:5207 tcp:5207
+#   Web       http://localhost:8080   (WEB_PORT)        requiere el repositorio hermano ../uvoluntapp-web
+#   Mailpit   http://localhost:8025   (MAILPIT_UI_PORT) correos capturados; SMTP en 1025
+#   Postgres  localhost:5432          (POSTGRES_PORT)
+#   Redis     localhost:6379          (REDIS_PORT)
+# Las imágenes usan el bucket R2 configurado en .env, también en local.
+# El despliegue usa compose.deploy.yaml con las imágenes publicadas en GHCR.
 
 name: uvoluntapp-local
 
@@ -80,7 +85,7 @@ services:
       REDIS_CONNECTION_STRING: redis:6379
       MAILPIT_HOST: mailpit
       MAILPIT_SMTP_PORT: "1025"
-      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:5174}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:8080}
     ports:
       - "${API_PORT:-5207}:8080"
     depends_on:
@@ -92,7 +97,6 @@ services:
         condition: service_healthy
 
   web:
-    profiles: ["web"]
     build:
       context: ../uvoluntapp-web
       dockerfile: Dockerfile
@@ -101,7 +105,7 @@ services:
       API_BASE_URL: http://localhost:${API_PORT:-5207}/api/v1
       GOOGLE_CLIENT_ID: ${GOOGLE_WEB_CLIENT_ID:-}
     ports:
-      - "${WEB_PORT:-5173}:8080"
+      - "${WEB_PORT:-8080}:8080"
     depends_on:
       - api
 
