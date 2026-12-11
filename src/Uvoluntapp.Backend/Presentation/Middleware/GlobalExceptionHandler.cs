@@ -24,7 +24,12 @@ internal sealed class GlobalExceptionHandler(PlanningRejectionAudit planningAudi
         httpContext.Response.StatusCode = status;
         httpContext.Response.ContentType = "application/problem+json";
         var problem = new ProblemDetails { Type = "about:blank", Title = title, Status = status, Detail = exception.Message };
-        problem.Extensions["code"] = exception is EnrollmentException rejected ? rejected.Code : $"HTTP_{status}";
+        problem.Extensions["code"] = exception switch
+        {
+            EnrollmentException rejected => rejected.Code,
+            AccountEmailException { Error: AccountEmailError.InvalidPassword } => "INVALID_PASSWORD",
+            _ => $"HTTP_{status}",
+        };
         await httpContext.Response.WriteAsJsonAsync(problem, options: null, contentType: "application/problem+json", cancellationToken);
         await planningAudit.RecordAsync(httpContext, status, exception.Message, cancellationToken);
         return true;
@@ -50,7 +55,9 @@ internal sealed class GlobalExceptionHandler(PlanningRejectionAudit planningAudi
             AccountEmailError.AccountNotFound => (404, "La cuenta no existe."),
             AccountEmailError.InvalidEmail => (400, "El correo no es válido."),
             AccountEmailError.EmailAlreadyInUse => (409, "El correo ya está en uso."),
-            AccountEmailError.InvalidPassword => (401, "La contraseña no es correcta."),
+
+            // 403 y no 401: la sesión es válida; solo falló la confirmación con la contraseña actual.
+            AccountEmailError.InvalidPassword => (403, "La contraseña no es correcta."),
             AccountEmailError.TooManyAttempts => (429, "Límite de intentos excedido."),
             _ => (422, "La operación no es válida en este estado."),
         },

@@ -71,6 +71,22 @@ public sealed class AccountVerificationTests(AuthFixture fixture) : IClassFixtur
         Assert.True(await db.AuditEvents.AnyAsync(e => e.Action == "ACCESS_EMAIL_REPLACED_BY_ADMIN" && e.ResourceId == userId));
     }
 
+    [Fact]
+    public async Task WrongCurrentPasswordOnEmailChangeIsForbiddenAndKeepsTheSession()
+    {
+        var (_, email, password) = await ExternalActiveUserAsync();
+        using var client = fixture.Client();
+        var login = await (await client.PostAsJsonAsync("login", new { email, password })).Content.ReadFromJsonAsync<TokenResponse>();
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", login!.AccessToken);
+
+        var response = await client.PostAsJsonAsync("/api/v1/profile/change-email", new { newEmail = $"{Guid.NewGuid():N}@gmail.com", password = "incorrecta" });
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal("INVALID_PASSWORD", problem.GetProperty("code").GetString());
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/v1/profile")).StatusCode);
+    }
+
     private static async Task<JsonElement> ProfileAsync(HttpClient client) =>
         await (await client.GetAsync("/api/v1/profile")).Content.ReadFromJsonAsync<JsonElement>();
 
