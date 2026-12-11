@@ -61,7 +61,17 @@ scripts/test-module.sh M2 unit          # unitarias de M2
 scripts/test-module.sh all contract     # contrato OpenAPI frente a los controladores
 ```
 
-Para levantar todo en contenedores, incluida la web del repositorio hermano, usa `docker compose --profile web up -d --build` y bájalo con `docker compose --profile web down`. El despliegue usa `compose.deploy.yaml` con las imágenes publicadas en GHCR.
+## Entorno local con Docker
+
+Los tres repositorios se clonan uno al lado del otro. Desde este, `docker compose up -d --build` levanta PostgreSQL, Redis, Mailpit, la API (http://localhost:5207) y la web (http://localhost:8080). Para bajarlo al terminar: `docker compose down` (los datos se conservan en los volúmenes). La cabecera de `compose.yaml` resume puertos y comandos.
+
+La app móvil usa esa misma API: con el teléfono por USB, `adb reverse tcp:5207 tcp:5207`; por wifi, la IP del equipo en `API_BASE_URL` del `.env` del móvil.
+
+Las migraciones se aplican con `dotnet ef database update` (sección anterior) antes de levantar una versión nueva de la API.
+
+## Despliegue
+
+`compose.deploy.yaml` usa las imágenes que publica la CD en GHCR (`uvoluntapp-backend` y `uvoluntapp-web`) con la etiqueta de versión o de commit, y un `.env.deploy` fuera del repositorio. El despliegue es manual y autorizado; la terminación TLS la hace el proxy inverso del servidor.
 
 ## Integración y entrega continuas
 
