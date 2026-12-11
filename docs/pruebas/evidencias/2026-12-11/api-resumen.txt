@@ -1,0 +1,352 @@
+API uvoluntapp-backend · rama feat/PUCB-254-m1-m2-completo · dotnet test (xUnit + Testcontainers)
+Inicio 2026-12-11T03:02:40.0366174-04:00 · fin 2026-12-11T03:03:05.7774666-04:00
+Total 348 · Passed 348
+
+Passed  00:00:00.04  Uvoluntapp.Backend.Tests.Contract.OpenApiContractTests.RegisteredContractMatchesTheControllers
+Passed  00:00:00.72  Uvoluntapp.Backend.Tests.Integration.AcademicPeriodClosureTests.ClosingAndRetryingReturnsTheSameActiveSuccessor
+Passed  00:00:00.73  Uvoluntapp.Backend.Tests.Integration.Accounts.AccountVerificationTests.AdminReplacesLostEmailWithoutManualVerification
+Passed  00:00:00.69  Uvoluntapp.Backend.Tests.Integration.Accounts.AccountVerificationTests.InstitutionalAccountIsVerifiedAndLosesItWhenTheAccessEmailBecomesExternal
+Passed  00:00:02.14  Uvoluntapp.Backend.Tests.Integration.Accounts.AccountVerificationTests.WrongCurrentPasswordOnEmailChangeIsForbiddenAndKeepsTheSession
+Passed  00:00:00.61  Uvoluntapp.Backend.Tests.Integration.Accounts.AdministrationApiTests.AdminApprovesOrRejectsExternalAccountsOnceAndEveryDecisionIsAudited
+Passed  00:00:03.20  Uvoluntapp.Backend.Tests.Integration.Accounts.AdministrationApiTests.PromotionToAdminNeedsTwoDistinctActiveAdminsAndNeverTheBeneficiary
+Passed  00:00:00.26  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.ConcurrentRefreshHasOneWinnerAndLogoutRevokesOnlyItsSession
+Passed  00:00:00.22  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.ExpiredOrSuspendedSessionsCannotBeRenewed
+Passed  00:00:00.23  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.ExternalRegistrationRequiresMailboxProofAndCreatesOneApprovalWithAllFields
+Passed  00:00:00.57  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.FailedLoginsAccumulateInIdentityAndLockOutTheAccount
+Passed  00:00:00.15  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.FiveWrongOtpsExhaustTheCodeAndResendStartsANewChallenge
+Passed  00:00:00.20  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.GoogleAccountWithoutPasswordProvesItsMailboxOnceToCreateOne
+Passed  00:00:00.30  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.InstitutionalRegistrationCreatesOneSessionAndAUsedCodeCannotBeReplayed
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.InvalidBodyReturnsValidationProblemDetails
+Passed  00:00:00.13  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.OtpExpiresInTenMinutesAndUnknownAddressesHaveTheSameFailureBudget
+Passed  00:00:02.59  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.PasswordResetCodeWorksOnceRevokesEverySessionAndIsAudited
+Passed  00:00:00.17  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.PendingGoogleAccountCreatesItsPasswordWithoutASession
+Passed  00:00:00.20  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.PreRegisteredInstitutionalAccountIsClaimedKeepingItsProfile
+Passed  00:00:00.31  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.ProfileAndAccessEmailChangesAreAuditedAndTheEmailChangeRevokesSessions
+Passed  00:00:00.17  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.ProfileUpdateRejectsFieldsOverTheLimitWithProblemDetails
+Passed  00:00:01.05  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.RateWindowAdmitsAttemptsAgainAfterExpiry
+Passed  00:00:00.26  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.RegisteringTheEmailOfAGoogleAccountSendsTheCodeToCreateItsPassword
+Passed  00:00:00.11  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.RegistrationStoresThePhoneInTheProfile
+Passed  00:00:00.67  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.RejectedAccountSeesWhenItCanReapplyAndReappliesKeepingTheHistory
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.SixthLoginIsLimitedIndependentlyByEmailAndIp(commonEmail: False)
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Integration.Accounts.AuthFlowTests.SixthLoginIsLimitedIndependentlyByEmailAndIp(commonEmail: True)
+Passed  00:00:02.23  Uvoluntapp.Backend.Tests.Integration.Accounts.FounderAdminsTests.ProductionStartCreatesExactlyTwoActiveAdminsAndARestartAddsNoMore
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Integration.CareerPersistenceTests.CareerCanBeInsertedReadAndUpdated
+Passed  00:00:00.73  Uvoluntapp.Backend.Tests.Integration.CareerPersistenceTests.StaleCareerUpdateThrowsConcurrencyException
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Integration.EnumPersistenceTests.DatabaseRejectsNonCanonicalRoles(invalidRole: "1")
+Passed  00:00:00.47  Uvoluntapp.Backend.Tests.Integration.EnumPersistenceTests.DatabaseRejectsNonCanonicalRoles(invalidRole: "ProgramLeader")
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Integration.EnumPersistenceTests.DatabaseRejectsNonCanonicalRoles(invalidRole: "VOLUNTEER")
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Integration.EnumPersistenceTests.ScopeRoundTripsAsCanonicalText(scope: ACTIVITY, expected: "ACTIVITY")
+Passed  00:00:00.06  Uvoluntapp.Backend.Tests.Integration.EnumPersistenceTests.ScopeRoundTripsAsCanonicalText(scope: GLOBAL, expected: "GLOBAL")
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Integration.EnumPersistenceTests.ScopeRoundTripsAsCanonicalText(scope: PROGRAM, expected: "PROGRAM")
+Passed  00:00:00.82  Uvoluntapp.Backend.Tests.Integration.EnumPersistenceTests.StatesRolesAndModalitiesRoundTripAsCanonicalText
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Integration.HostConnectionTests.HostFailsToStartWithoutAConnection(defaultValue: " ", environmentValue: " ")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Integration.HostConnectionTests.HostFailsToStartWithoutAConnection(defaultValue: null, environmentValue: null)
+Passed  00:00:00.05  Uvoluntapp.Backend.Tests.Integration.HostConnectionTests.HostResolvesConfiguredConnection(defaultValue: " ", environmentValue: "Host=environment.invalid;Database=config_test", expected: "Host=environment.invalid;Database=config_test")
+Passed  00:00:00.08  Uvoluntapp.Backend.Tests.Integration.HostConnectionTests.HostResolvesConfiguredConnection(defaultValue: "Host=default.invalid;Database=config_test", environmentValue: "Host=environment.invalid;Database=config_test", expected: "Host=default.invalid;Database=config_test")
+Passed  00:00:00.06  Uvoluntapp.Backend.Tests.Integration.HostConnectionTests.HostResolvesConfiguredConnection(defaultValue: "Host=default.invalid;Database=config_test", environmentValue: null, expected: "Host=default.invalid;Database=config_test")
+Passed  00:00:00.06  Uvoluntapp.Backend.Tests.Integration.HostConnectionTests.HostResolvesConfiguredConnection(defaultValue: null, environmentValue: "Host=environment.invalid;Database=config_test", expected: "Host=environment.invalid;Database=config_test")
+Passed  00:00:00.30  Uvoluntapp.Backend.Tests.Integration.InitialMigrationTests.AllDomainColumnsUseSnakeCase
+Passed  00:00:00.07  Uvoluntapp.Backend.Tests.Integration.InitialMigrationTests.InitialCreateCreatesTheDomainTablesAndTheTwoSupportTables
+Passed  00:00:02.51  Uvoluntapp.Backend.Tests.Integration.Planning.AcademicPeriodApiTests.AdminClosesThePeriodOnceEverythingIsTerminalAndTheClosedPeriodIsFrozen
+Passed  00:00:00.82  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.ActivitiesFollowTheRoleMatrixAndTheCatalogShowsOnlyPublicData
+Passed  00:00:00.60  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.ActivityImageChangesOnlyWhileTheActivityIsEditable
+Passed  00:00:00.44  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.CatalogFiltersByProgramPeriodStatusAndDateAndNeverShowsDrafts
+Passed  00:00:00.53  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.CoverUsesPrivateStorageAndChecksResourceAccess
+Passed  00:00:00.51  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.DiscardIsALogicalDeleteOnlyForDrafts
+Passed  00:00:00.17  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.EndBeforeStartIsRejectedWithoutAPartialRecord
+Passed  00:00:00.78  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.GroupEnrollmentChecksEveryActiveIntervalAndAllowsAdjacentSlots
+Passed  00:00:00.25  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.InactiveProgramsLeaveTheCatalogAndLiveActivitiesBlockArchiving
+Passed  00:00:00.56  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.IndependentActivitiesNeedAnExplicitActivityAssignment
+Passed  00:00:02.95  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.InvalidTransitionsAreRejectedAuditedAndLeaveTheStateUntouched
+Passed  00:00:00.68  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.LastSeatIsAtomicAndCancellationReleasesOnlyItsOwnSeat
+Passed  00:00:00.35  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.OnlyAdminsChangeOrCloseThePeriod
+Passed  00:00:00.18  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.OpenDraftBlocksManualPeriodClosure
+Passed  00:00:00.61  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.OperativesAreDelegatedOnlyWithinTheirLeadersProgram
+Passed  00:00:00.59  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.OverlapWarningsUseBoliviaTimeDoNotBlockAndDoNotTouchOtherActivities
+Passed  00:00:00.27  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.ParticipationRulesSeparateSimpleFromSignupActivities
+Passed  00:00:00.53  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.ProgramAndPeriodAreImmutableAndTerminalActivitiesAreNotEdited
+Passed  00:00:00.80  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.ProgramsFollowTheRoleMatrix
+Passed  00:00:00.91  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.RescheduleOnlyAppliesToOwnPublishedActivitiesAndKeepsTheHistory
+Passed  00:00:00.51  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.RescheduleWarnsAboutOverlapsAndPublishedActivitiesStartAutomaticallyOnce
+Passed  00:00:00.39  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.RevokingTheProgramAssignmentRemovesManagementImmediately
+Passed  00:00:00.34  Uvoluntapp.Backend.Tests.Integration.Planning.PlanningFlowTests.ZeroCapacityRejectsWithoutRecordingAnEnrollment
+Passed  00:00:00.45  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.AccountsCannotShareANormalizedEmail
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.ActivityRejectsInvalidScheduleOrCapacity(hours: -1, capacity: 1, constraint: "ck_activities_schedule")
+Passed  00:00:00.03  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.ActivityRejectsInvalidScheduleOrCapacity(hours: 0, capacity: 1, constraint: "ck_activities_schedule")
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.ActivityRejectsInvalidScheduleOrCapacity(hours: 1, capacity: -1, constraint: "ck_activities_capacity")
+Passed  00:00:00.05  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.GrantRequestRejectsASecondApprovalByTheSameAdmin
+Passed  00:00:00.24  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.IndependentActivityRejectsOrphanPeriod
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.RescheduleRequiresTwoValidIntervals(previousHours: 0, newHours: 1, constraint: "ck_activity_reschedules_previous_schedule")
+Passed  00:00:00.10  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.RescheduleRequiresTwoValidIntervals(previousHours: 1, newHours: -1, constraint: "ck_activity_reschedules_new_schedule")
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.RoleAssignmentRejectsOrphanUser
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.ScopeRequiresAnIdExactlyWhenNonGlobal(scope: ACTIVITY, hasId: False)
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.ScopeRequiresAnIdExactlyWhenNonGlobal(scope: GLOBAL, hasId: True)
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.ScopeRequiresAnIdExactlyWhenNonGlobal(scope: PROGRAM, hasId: False)
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.ScopedRoleRequiresAnExistingTarget(scope: ACTIVITY, constraint: "FK_role_assignments_activities_scope_activity_id")
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.ScopedRoleRequiresAnExistingTarget(scope: PROGRAM, constraint: "FK_role_assignments_programs_scope_program_id")
+Passed  00:00:00.04  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.SessionsCannotShareARefreshTokenHash
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Integration.SchemaConstraintTests.UserCanOnlyHaveOneProfile
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AccountFieldLimitsTests.LoginRejectsOversizedPassword
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AccountFieldLimitsTests.ReapplyAndCompleteRegistrationRejectOversizedRelationship
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AccountFieldLimitsTests.RegisterAcceptsValuesAtTheLimit
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AccountFieldLimitsTests.RegisterRejectsValuesOverTheLimit(member: "Email")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AccountFieldLimitsTests.RegisterRejectsValuesOverTheLimit(member: "FirstName")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AccountFieldLimitsTests.RegisterRejectsValuesOverTheLimit(member: "LastName")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AccountFieldLimitsTests.RegisterRejectsValuesOverTheLimit(member: "Password")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AccountFieldLimitsTests.RegisterRejectsValuesOverTheLimit(member: "Phone")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AdminGrantPolicyTests.BeneficiaryCannotApprove
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AdminGrantPolicyTests.InactiveApproverIsRejected
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AdminGrantPolicyTests.RemovingAdminIsAllowedWhenThreeAreActive
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AdminGrantPolicyTests.RemovingAdminIsRejectedWhenOnlyTwoRemain
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AdminGrantPolicyTests.SameApproverTwiceIsRejected
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AdminGrantPolicyTests.TwoDistinctActiveAdminsCanApprove
+Passed  00:00:00.05  Uvoluntapp.Backend.Tests.Unit.Accounts.AuthContractSerializationTests.RegisterRequestUsesContractPropertyNames
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AuthContractSerializationTests.RegisterResponseDeserializesFromContract
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AuthContractSerializationTests.RequestsDeserializeFromCamelCase
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Unit.Accounts.AuthContractSerializationTests.TokenResponseDeserializesFromContract
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.AuthContractSerializationTests.VerifyOtpResponseDeserializesTokens
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.CompleteRegistrationRequestValidatorTests.AcceptsCompleteExternalRequest
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.CompleteRegistrationRequestValidatorTests.RejectsInvalidEmail
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.CompleteRegistrationRequestValidatorTests.RejectsMissingNames(value: "   ")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.CompleteRegistrationRequestValidatorTests.RejectsMissingNames(value: "")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.CompleteRegistrationRequestValidatorTests.RejectsMissingPastoralRelation
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.CompleteRegistrationRequestValidatorTests.RejectsMissingPhone(phone: "   ")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.CompleteRegistrationRequestValidatorTests.RejectsMissingPhone(phone: "")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.ConfirmEmailChangeAppliesTheNewAddressAndRevokesEveryActiveSession
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.ConfirmEmailChangeRejectsAnAddressTakenAfterTheRequest
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.ConfirmEmailChangeRejectsAnExpiredCode
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.ConfirmEmailChangeRejectsAnInvalidCodeAndKeepsTheAccountUntouched
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.ConfirmEmailChangeRejectsAnUnknownAccount
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.ConfirmEmailChangeStopsAfterFiveWrongAttempts
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.ConfirmEmailChangeWithoutAPendingRequestIsRejected
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.ConfirmInstitutionalEmailMarksTheAddressAsVerifiedWithoutRevokingSessions
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.ConfirmInstitutionalEmailRejectsAnAddressTakenAfterTheRequest
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.ConfirmInstitutionalEmailRejectsAnInvalidCode
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.ConfirmInstitutionalEmailWithoutAPendingRequestIsRejected
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.PendingInstitutionalVerificationCannotBeUsedToChangeTheAccessEmail
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.RequestEmailChangeRejectsAWrongPassword
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.RequestEmailChangeRejectsAnAddressAlreadyInUse
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.RequestEmailChangeRejectsAnInvalidAddress
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.RequestEmailChangeRejectsAnUnknownAccount
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.RequestEmailChangeRejectsTheCurrentAddress
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.RequestEmailChangeStoresAPendingVerificationForTheNewAddress
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.RequestInstitutionalEmailRejectsANonInstitutionalDomain
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.RequestInstitutionalEmailRejectsAnAddressAlreadyInUse
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailServiceTests.RequestInstitutionalEmailStoresAPendingVerification
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailTests.ConfirmEmailChangeRejectsAChallengeForAnotherPurpose
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailTests.ConfirmEmailChangeWithAValidCodeUpdatesTheAddressAndMarksItVerified
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailTests.ConfirmEmailChangeWithAnInvalidCodeKeepsTheCurrentAddress
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailTests.ConfirmInstitutionalEmailMarksItVerifiedAndEnablesHourCommitments
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailTests.ConfirmInstitutionalEmailRejectsAPendingExternalAddress
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailTests.RequestEmailChangeRejectsTheCurrentAddress
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailTests.RequestInstitutionalEmailRejectsOtherDomains(email: "ana@example.com")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailTests.RequestInstitutionalEmailRejectsOtherDomains(email: "ana@fakeucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailTests.RequestInstitutionalEmailRejectsOtherDomains(email: "ana@gmail.com")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.AccountEmailTests.RequestInstitutionalEmailRejectsOtherDomains(email: "ana@sub.ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.ExternalAddressesAreNotInstitutional(email: "ana.perez@fakeucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.ExternalAddressesAreNotInstitutional(email: "ana.perez@gmail.com")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.ExternalAddressesAreNotInstitutional(email: "ana.perez@sub.ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.ExternalAddressesAreNotInstitutional(email: "ana.perez@ucb.edu.bo.evil.com")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.InstitutionalAddressesAreDetected(email: "ANA.PEREZ@UCB.EDU.BO")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.InstitutionalAddressesAreDetected(email: "ana.perez@ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.InvalidAddressesAreRejected(email: "   ")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.InvalidAddressesAreRejected(email: "")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.InvalidAddressesAreRejected(email: "@ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.InvalidAddressesAreRejected(email: "ana perez@ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.InvalidAddressesAreRejected(email: "ana.perez")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.InvalidAddressesAreRejected(email: "ana@ucb@edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.InvalidAddressesAreRejected(email: null)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.ValidAddressesAreNormalized(input: " Ana.Perez@Example.COM ", expected: "ana.perez@example.com")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.ValidAddressesAreNormalized(input: "ANA.PEREZ@UCB.EDU.BO", expected: "ana.perez@ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.EmailAddressTests.ValidAddressesAreNormalized(input: "ana.perez@ucb.edu.bo", expected: "ana.perez@ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.InstitutionalEmailDomainTests.OtherAddressesAreNotInstitutional(email: "   ")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.InstitutionalEmailDomainTests.OtherAddressesAreNotInstitutional(email: "")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.InstitutionalEmailDomainTests.OtherAddressesAreNotInstitutional(email: "@ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.InstitutionalEmailDomainTests.OtherAddressesAreNotInstitutional(email: "ana.perez@fakeucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.InstitutionalEmailDomainTests.OtherAddressesAreNotInstitutional(email: "ana.perez@gmail.com")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.InstitutionalEmailDomainTests.OtherAddressesAreNotInstitutional(email: "ana.perez@sub.ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.InstitutionalEmailDomainTests.OtherAddressesAreNotInstitutional(email: "ana.perez@ucb.edu.bo.evil.com")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.InstitutionalEmailDomainTests.OtherAddressesAreNotInstitutional(email: null)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.InstitutionalEmailDomainTests.UcbAddressesAreInstitutional(email: " ana.perez@ucb.edu.bo ")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.InstitutionalEmailDomainTests.UcbAddressesAreInstitutional(email: "ANA.PEREZ@UCB.EDU.BO")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.InstitutionalEmailDomainTests.UcbAddressesAreInstitutional(email: "ana.perez@ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.PendingEmailVerificationTests.CreateKeepsThePurposeAndHashesTheCode
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.PendingEmailVerificationTests.RestoredChallengeStillVerifiesTheCode
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Email.PendingEmailVerificationTests.WrongCodeIsRejectedAndCountsTheAttempt
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.InstitutionalEmailPolicyTests.InstitutionalDomainIsRecognized(email: "ANA.PEREZ@UCB.EDU.BO")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.InstitutionalEmailPolicyTests.InstitutionalDomainIsRecognized(email: "ana.perez@ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.InstitutionalEmailPolicyTests.OtherDomainsAreExternal(email: "   ")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.InstitutionalEmailPolicyTests.OtherDomainsAreExternal(email: "")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.InstitutionalEmailPolicyTests.OtherDomainsAreExternal(email: "ana.perez@fakeucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.InstitutionalEmailPolicyTests.OtherDomainsAreExternal(email: "ana.perez@gmail.com")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.InstitutionalEmailPolicyTests.OtherDomainsAreExternal(email: "ana.perez@sub.ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.InstitutionalEmailPolicyTests.OtherDomainsAreExternal(email: "ana.perez@ucb.edu.bo.evil.com")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.InstitutionalEmailPolicyTests.OtherDomainsAreExternal(email: null)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.LeaderAssignmentPolicyTests.ProgramLeaderCanAssignOperationalLeaderInProgramItLeads
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.LeaderAssignmentPolicyTests.ProgramLeaderCanRevokeOperationalLeaderOfItsProgram
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.LeaderAssignmentPolicyTests.ProgramLeaderCannotAssignActivityScopedRoles
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.LeaderAssignmentPolicyTests.ProgramLeaderCannotAssignAnotherProgramLeader
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.LeaderAssignmentPolicyTests.ProgramLeaderCannotAssignInAnotherProgram
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.LeaderAssignmentPolicyTests.ProgramLeaderCannotRevokeAnotherProgramLeader
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.LeaderAssignmentPolicyTests.ProgramLeaderCannotRevokeOperationalLeaderOfAnotherProgram
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.LeaderAssignmentPolicyTests.ProgramLeaderWithoutProgramCannotAssignAnything
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.LeaderAssignmentPolicyTests.RevokedLeadershipNoLongerGrantsRights
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.RegisterRequestValidatorTests.AcceptsExternalEmail
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.RegisterRequestValidatorTests.AcceptsInstitutionalEmail
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.RegisterRequestValidatorTests.RejectsInvalidEmail(email: "@ucb.edu.bo")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.RegisterRequestValidatorTests.RejectsInvalidEmail(email: "ana.perez@")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.RegisterRequestValidatorTests.RejectsInvalidEmail(email: "sin-arroba")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.RegisterRequestValidatorTests.RejectsMissingName(value: "   ")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.RegisterRequestValidatorTests.RejectsMissingName(value: "")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.RegisterRequestValidatorTests.RejectsNullRequest
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.RegisterRequestValidatorTests.RejectsPasswordShorterThanEightCharacters
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.RegisterRequestValidatorTests.RequiresPhone
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Unit.Accounts.RegistrationProofTests.ProofIsBoundToTheVerifiedAddress(email: "ANA@example.org", accepted: True)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.RegistrationProofTests.ProofIsBoundToTheVerifiedAddress(email: "otro@example.org", accepted: False)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.SessionRequestValidatorTests.AcceptsLogoutToken
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.SessionRequestValidatorTests.AcceptsRefreshToken
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.SessionRequestValidatorTests.AcceptsResendOtpEmail
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.SessionRequestValidatorTests.AcceptsValidLogin
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.SessionRequestValidatorTests.RejectsEmptyLogoutToken
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Unit.Accounts.SessionRequestValidatorTests.RejectsEmptyRefreshToken
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.SessionRequestValidatorTests.RejectsInvalidResendOtpEmail
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.SessionRequestValidatorTests.RejectsLoginWithInvalidEmail
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.SessionRequestValidatorTests.RejectsLoginWithoutPassword
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.SessionTokenTests.AccessTokenRejectsAnotherAudienceAndAnExpiredLifetime
+Passed  00:00:00.12  Uvoluntapp.Backend.Tests.Unit.Accounts.SessionTokenTests.IssuanceBindsTheSignedTokenToTheAccountAndSessionAndStoresOnlyTheRefreshHash
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.SessionTokenTests.SigningRequiresAConfiguredKeyOfAtLeast256Bits
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountStatusTransitionsTests.ActiveAccountCanBeSuspended
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountStatusTransitionsTests.ReactivateRejectsAnyOtherStatus(current: ACTIVE)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountStatusTransitionsTests.ReactivateRejectsAnyOtherStatus(current: PENDING_APPROVAL)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountStatusTransitionsTests.ReactivateRejectsAnyOtherStatus(current: PENDING_VERIFICATION)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountStatusTransitionsTests.ReactivateRejectsAnyOtherStatus(current: PRE_REGISTERED)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountStatusTransitionsTests.ReactivateRejectsAnyOtherStatus(current: REJECTED)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountStatusTransitionsTests.SuspendRejectsAnyOtherStatus(current: PENDING_APPROVAL)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountStatusTransitionsTests.SuspendRejectsAnyOtherStatus(current: PENDING_VERIFICATION)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountStatusTransitionsTests.SuspendRejectsAnyOtherStatus(current: PRE_REGISTERED)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountStatusTransitionsTests.SuspendRejectsAnyOtherStatus(current: REJECTED)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountStatusTransitionsTests.SuspendRejectsAnyOtherStatus(current: SUSPENDED)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountStatusTransitionsTests.SuspendedAccountCanBeReactivated
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.ReactivateDeniesNonAdminActors
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.ReactivateRejectsAccountsThatAreNotSuspended(status: ACTIVE)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.ReactivateRejectsAccountsThatAreNotSuspended(status: PENDING_APPROVAL)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.ReactivateRejectsAccountsThatAreNotSuspended(status: PENDING_VERIFICATION)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.ReactivateRejectsAccountsThatAreNotSuspended(status: PRE_REGISTERED)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.ReactivateRejectsAccountsThatAreNotSuspended(status: REJECTED)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.ReactivateRejectsAnUnknownAccount
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.ReactivateSuspendedAccountReturnsItToActive
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendActiveAccountRevokesOnlyItsActiveSessions
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendDeniesActorsWithoutAnActiveGlobalAdminRole(roles: [RoleAssignment { CreatedAt = 2026-12-11T07:02:41.9515406Z, DeletedAt = null, GrantedBy = 11111111-1111-1111-1111-111111111111, Id = 93119a0e-72fc-49a7-8170-34fa892cc08d, RevokedAt = null, ··· }])
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendDeniesActorsWithoutAnActiveGlobalAdminRole(roles: [RoleAssignment { CreatedAt = 2026-12-11T07:02:41.9573599Z, DeletedAt = null, GrantedBy = 11111111-1111-1111-1111-111111111111, Id = 00ddb1f3-e5ec-41a5-a484-b5c26dc91ffc, RevokedAt = null, ··· }])
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendDeniesActorsWithoutAnActiveGlobalAdminRole(roles: [RoleAssignment { CreatedAt = 2026-12-11T07:02:41.9594996Z, DeletedAt = null, GrantedBy = 11111111-1111-1111-1111-111111111111, Id = a44a9b58-46ba-4688-a90c-cd2ca6996ec8, RevokedAt = null, ··· }])
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendDeniesActorsWithoutAnActiveGlobalAdminRole(roles: [RoleAssignment { CreatedAt = 2026-12-11T07:02:41.9596635Z, DeletedAt = null, GrantedBy = 11111111-1111-1111-1111-111111111111, Id = 2cd7a97d-f931-4b66-acd4-d2e8beee3759, RevokedAt = 2026-11-19T11:59:00.0000000Z, ··· }])
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendDeniesActorsWithoutAnActiveGlobalAdminRole(roles: [RoleAssignment { CreatedAt = 2026-12-11T07:02:41.9596974Z, DeletedAt = null, GrantedBy = 11111111-1111-1111-1111-111111111111, Id = 7620b3b6-cb49-4e5b-9c8a-e563c0167636, RevokedAt = null, ··· }])
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendDeniesActorsWithoutAnActiveGlobalAdminRole(roles: [RoleAssignment { CreatedAt = 2026-12-11T07:02:41.9597255Z, DeletedAt = null, GrantedBy = 11111111-1111-1111-1111-111111111111, Id = 086d57ba-d4d8-4dc3-8590-a6e05434599e, RevokedAt = null, ··· }])
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendDeniesActorsWithoutAnActiveGlobalAdminRole(roles: [])
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendRejectsAccountsThatAreNotActive(status: PENDING_APPROVAL)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendRejectsAccountsThatAreNotActive(status: PENDING_VERIFICATION)
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendRejectsAccountsThatAreNotActive(status: PRE_REGISTERED)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendRejectsAccountsThatAreNotActive(status: REJECTED)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendRejectsAccountsThatAreNotActive(status: SUSPENDED)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendRejectsAnUnknownAccount
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendRequiresAReason(reason: "   ")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AccountSuspensionServiceTests.SuspendRequiresAReason(reason: "")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AuthSessionTests.ExpiredSessionIsNotActive
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AuthSessionTests.RevokeKeepsTheSessionHistoryAndTheFirstRevocationTime
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AuthSessionTests.RevokedSessionIsNotActive
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension.AuthSessionTests.SessionIsActiveWhileNotRevokedAndNotExpired
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.VerifyOtpRequestValidatorTests.AcceptsSixDigitCode
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.VerifyOtpRequestValidatorTests.RejectsInvalidCode(code: "   ")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.VerifyOtpRequestValidatorTests.RejectsInvalidCode(code: "")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.VerifyOtpRequestValidatorTests.RejectsInvalidCode(code: "12345")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.VerifyOtpRequestValidatorTests.RejectsInvalidCode(code: "1234567")
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Unit.Accounts.VerifyOtpRequestValidatorTests.RejectsInvalidCode(code: "12345a")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Accounts.VerifyOtpRequestValidatorTests.RejectsInvalidEmail
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventFilterTests.NormalizeAppliesContractDefaults
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventFilterTests.NormalizeRejectsEmptyIdentifiers
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventFilterTests.NormalizeRejectsPaginationOutsideContract(page: 0, pageSize: 20)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventFilterTests.NormalizeRejectsPaginationOutsideContract(page: 1, pageSize: 0)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventFilterTests.NormalizeRejectsPaginationOutsideContract(page: 1, pageSize: 101)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventFilterTests.NormalizeRejectsReversedDateRange
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventFilterTests.NormalizeTrimsFiltersAndConvertsDatesToUtc
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventFilterTests.NormalizeTurnsBlankFiltersIntoNull
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventTests.CreateNeverStoresPasswordsOrTokens
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventTests.CreateRejectsBlankAction(action: "   ")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventTests.CreateRejectsBlankAction(action: "")
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventTests.CreateRejectsBlankResourceTypeAndEmptyResourceId
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventTests.CreateRejectsEmptyActor
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventTests.CreateStoresActorActionResourceAndUtcTimestamp
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventTests.CreateSystemHasNoActor
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventTests.CreateTreatsUnspecifiedTimeAsUtc
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditEventTests.CreateWithoutDetailsStoresEmptyObject
+Passed  00:00:00.04  Uvoluntapp.Backend.Tests.Unit.Audit.AuditQueryServiceTests.AdminGetsPaginatedEventsWithNormalizedFilters
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditQueryServiceTests.AdminWithoutActiveGlobalAssignmentCannotQuery
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditQueryServiceTests.EmptyResultHasZeroPages
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditQueryServiceTests.FilterValidationRunsAfterAuthorization
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditQueryServiceTests.OnlyAdminWithActiveGlobalAssignmentCanQuery
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditQueryServiceTests.SystemEventsHaveNoActor
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditRecorderTests.ApprovingAnAccountEmitsAnAuditEvent
+Passed  00:00:00.07  Uvoluntapp.Backend.Tests.Unit.Audit.AuditRecorderTests.AssigningARoleEmitsAnAuditEvent
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditRecorderTests.ChangingAccountStatusEmitsAnAuditEvent
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditRecorderTests.ChangingStatusToTheSameValueIsRejected
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditRecorderTests.RejectingAnAccountEmitsAnAuditEventWithTheReason
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditRecorderTests.RejectingAnAccountRequiresAReason
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditRecorderTests.RevokingARoleEmitsAnAuditEvent
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Audit.AuditRecorderTests.SystemActionsAreRecordedWithoutActor
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.ActivityAssignmentDoesNotCoverAnotherActivity
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.AdminAssignmentCanBeGlobal
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.ExpiredAssignmentDoesNotAuthorize
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.GlobalAssignmentRejectsScopeId
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.MultipleRolesCanBeHeldWithoutCrossResourcePermissions
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.NonActiveAccountDoesNotAuthorize(status: PENDING_APPROVAL)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.NonActiveAccountDoesNotAuthorize(status: REJECTED)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.NonActiveAccountDoesNotAuthorize(status: SUSPENDED)
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.ProgramAndActivityAssignmentsRequireScopeId
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.ProgramLeaderCoversActivityBelongingToAssignedProgram
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.ProgramLeaderInProgramADoesNotAccessProgramB
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.ResourceStateMustAllowOperation
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.RevokingAssignmentLeavesHistory
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.Authorization.RoleAssignmentAuthorizationTests.SecondActiveAssignmentCanAuthorizeADifferentProgram
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.ActivityRejectsInvalidCancellation
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.ArchivedProgramIsReadOnly
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.ConfigurationNeverContradictsItself
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.DraftAcceptsIncompleteDataButPublishingNeedsLocationOrLinkByModality
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.OnlyDraftsCanBeDiscarded
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.PeriodClosesOnlyAfterItsConfiguredEndAndCreatesAnOpenSuccessor
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.ProgramCanActivateAndDeactivate
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.PublishedActivityCanBeCancelled
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.PublishedActivityOnlyChangesInformativeFieldsAndCapacityGrows
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.PublishedActivityStartsAutomaticallyOnceAndFinishesOnlyByHand
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.RescheduleKeepsBeforeAndAfterAndOnlyFromPublished
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.SignupWindowEndsAtScheduledStartEvenIfWorkerHasNotRun
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.CoreEntityTests.SimpleActivityRejectsSignupConfigurationButAcceptsMapCoordinates
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.AllowsLinkingOnlyWhenBothEmailsAreVerified
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.FirstExternalLoginIsPendingApproval
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.InstitutionalGoogleAccountNeedsNoApprovalData
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.InstitutionalGoogleAccountOpensASession
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.InstitutionalGoogleSignupRequiresContactDataBeforeIssuingSession
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.InstitutionalHostedDomainIsActive
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.NewExternalGoogleAccountAsksForApprovalDataWithGoogleNames
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.NewExternalGoogleAccountWaitsForApprovalWithoutSession
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.RecoveryCodeExpiresAndCannotBeReused
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.RecoveryCodeValidityIsConfigurable
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.RecoveryResponseIsIdenticalWhetherAccountExists
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.RejectsAnAudienceNotInTheConfiguredList
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.RejectsAnUnverifiedGoogleEmail
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.ResetRejectsWrongCodesSavesAttemptsAndLocksOut
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.ResetWithTheMailedCodeChangesThePasswordOnce
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.GoogleAndRecoveryTests.WrongRecoveryCodesAddUpToLockout
+Passed  00:00:00.09  Uvoluntapp.Backend.Tests.Unit.ImageProcessorTests.RegeneratesThumbnailAndValidatesDeclaredType
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Unit.ImageProcessorTests.RejectsTextDisguisedAsImage
+Passed  00:00:00.01  Uvoluntapp.Backend.Tests.Unit.OneTimeCodeTests.AcceptsTheCorrectCodeAndStoresOnlyItsHash
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.OneTimeCodeTests.RejectsAnExpiredCode
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.OneTimeCodeTests.RejectsAnIncorrectCodeAndCountsTheAttempt
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.OneTimeCodeTests.RejectsReuseAfterSuccessfulVerification
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.OneTimeCodeTests.RejectsTheSixthAttempt
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.ProfileAndApprovalTests.OnlyActiveGlobalAdminCanApprove
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.ProfileAndApprovalTests.OwnerCanUpdateAllowedProfileFields
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.ProfileAndApprovalTests.ProfileNeverUpdatesEmail
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.ProfileAndApprovalTests.ProfileRejectsFieldNotAllowedByRole
+Passed  00:00:00.02  Uvoluntapp.Backend.Tests.Unit.ProfileAndApprovalTests.RejectedRequestCanBeResubmittedTheFollowingDayAndHistoryRemains
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.ProfileAndApprovalTests.RejectionRequiresReason
+Passed  00:00:00.00  Uvoluntapp.Backend.Tests.Unit.ProfileAndApprovalTests.ThirdPartyCannotUpdateProfile

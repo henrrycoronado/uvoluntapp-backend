@@ -1,0 +1,3 @@
+Cobertura de la API (coverlet, formato Cobertura)
+Líneas: 91.5 % (2386/2606)
+Ramas: 77.1 % (653/847)

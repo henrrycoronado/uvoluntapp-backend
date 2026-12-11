@@ -1,0 +1,23 @@
+PASS admin lista todos los programas -> 200 (esperado 200) total=2
+PASS voluntario solo ve programas activos -> 200 (esperado 200) 
+PASS voluntario no consulta usuarios -> 403 (esperado 403) 
+PASS admin asigna líder de programa en A -> 201 (esperado 201) 
+PASS líder delega líder operativo en una actividad de su programa A -> 201 (esperado 201) 
+PASS líder NO delega en una actividad del programa B que no lidera -> 403 (esperado 403) 
+PASS un líder operativo con ámbito de programa se rechaza -> 422 (esperado 422) 
+PASS líder NO crea otro líder de programa -> 403 (esperado 403) 
+PASS líder solo ve asignaciones de su programa -> 200 (esperado 200) items=20
+PASS líder operativo revisa usuarios -> 200 (esperado 200) 
+PASS líder operativo NO suspende -> 403 (esperado 403) 
+PASS líder de programa NO suspende -> 403 (esperado 403) 
+PASS líder NO ve solicitudes de cuentas -> 403 (esperado 403) 
+PASS líder revoca líder operativo de su programa -> 200 (esperado 200) 
+PASS admin asigna otro líder de programa en A -> 201 (esperado 201) 
+PASS líder NO revoca a otro líder de programa -> 403 (esperado 403) 
+PASS admin revoca cualquier rol -> 200 (esperado 200) 
+PASS admin asigna un líder a una actividad libre (sin programa) -> 201 (esperado 201) 
+PASS líder sin programa NO delega en actividades de programa -> 403 (esperado 403) 
+PASS líder sin programa NO lista asignaciones -> 403 (esperado 403) 
+PASS admin da de baja a un voluntario -> 200 (esperado 200) 
+
+RESULTADO líderes: 21/21 pasan

@@ -1,0 +1,6 @@
+Statements   : 78.3% ( 834/1065 )
+Branches     : 68.13% ( 432/634 )
+Functions    : 71.08% ( 263/370 )
+Lines        : 78.56% ( 777/989 )
+Test Suites: 16 passed, 16 total
+Tests:       69 passed, 69 total
