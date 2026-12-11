@@ -6,6 +6,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Unit.Accounts.Email;
 
+[Trait("Module", "M1")]
+[Trait("Layer", "Unit")]
 public class AccountEmailTests
 {
     private static readonly DateTimeOffset _now = new(2026, 11, 19, 12, 0, 0, TimeSpan.Zero);

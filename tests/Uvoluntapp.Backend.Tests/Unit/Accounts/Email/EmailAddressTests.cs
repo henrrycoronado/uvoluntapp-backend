@@ -4,6 +4,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Unit.Accounts.Email;
 
+[Trait("Module", "M1")]
+[Trait("Layer", "Unit")]
 public class EmailAddressTests
 {
     [Theory]

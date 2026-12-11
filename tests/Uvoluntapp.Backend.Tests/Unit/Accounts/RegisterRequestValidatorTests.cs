@@ -9,6 +9,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Unit.Accounts;
 
+[Trait("Module", "M1")]
+[Trait("Layer", "Unit")]
 public class RegisterRequestValidatorTests
 {
     [Fact]

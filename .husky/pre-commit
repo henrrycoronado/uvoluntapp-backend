@@ -1,8 +1,8 @@
 #!/bin/sh
-echo "🔍 Verificando formato del código..."
-dotnet format --verify-no-changes
-if [ $? -ne 0 ]; then
-  echo "❌ Ejecuta 'dotnet format' y vuelve a commitear."
+# Análisis estático y formato (informe 3.3.3). Los analizadores corren en la compilación del pre-push.
+echo "🔍 Verificando formato y estilo..."
+if ! dotnet format --verify-no-changes; then
+  echo "❌ Ejecuta 'dotnet format' y vuelve a confirmar."
   exit 1
 fi
 echo "✅ Formato correcto."

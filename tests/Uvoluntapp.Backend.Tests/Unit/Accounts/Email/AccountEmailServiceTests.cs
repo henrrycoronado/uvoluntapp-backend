@@ -8,6 +8,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Unit.Accounts.Email;
 
+[Trait("Module", "M1")]
+[Trait("Layer", "Unit")]
 public class AccountEmailServiceTests
 {
     private static readonly Guid _userId = Guid.Parse("11111111-1111-1111-1111-111111111111");

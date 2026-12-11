@@ -5,6 +5,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Unit.Accounts.Suspension;
 
+[Trait("Module", "M1")]
+[Trait("Layer", "Unit")]
 public class AccountStatusTransitionsTests
 {
     [Fact]

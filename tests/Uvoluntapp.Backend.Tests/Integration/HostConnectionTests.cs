@@ -8,6 +8,8 @@ using Xunit;
 namespace Uvoluntapp.Backend.Tests.Integration;
 
 [Collection(nameof(HostConnectionTests))]
+[Trait("Module", "Core")]
+[Trait("Layer", "Integration")]
 public sealed class HostConnectionTests : IDisposable
 {
     private const string DefaultKey = "ConnectionStrings__DefaultConnection";

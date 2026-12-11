@@ -53,4 +53,20 @@ dotnet test
 dotnet format --verify-no-changes
 ```
 
+Las pruebas están etiquetadas por módulo (`M1`, `M2`, `M4`, `Core`) y por capa (`Unit`, `Integration`, `Contract`), para ejecutar solo una parte:
+
+```bash
+scripts/test-module.sh M1               # todo M1
+scripts/test-module.sh M2 unit          # unitarias de M2
+scripts/test-module.sh all contract     # contrato OpenAPI frente a los controladores
+```
+
+Para levantar todo en contenedores, incluida la web del repositorio hermano, usa `docker compose --profile web up -d --build` y bájalo con `docker compose --profile web down`. El despliegue usa `compose.deploy.yaml` con las imágenes publicadas en GHCR.
+
+## Integración y entrega continuas
+
+`.github/workflows/ci.yml` corre en cada pull request hacia `develop` y `main`: setup, luego lint, build y audit, luego test-unit, test-integration y contract, y al final ci-gate, que es el único control requerido para fusionar. `.github/workflows/cd.yml` corre al fusionar en `develop` o con una etiqueta `v*`: vuelve a pasar la CI sobre ese commit, construye la imagen, la analiza con Trivy y la publica en `ghcr.io/henrrycoronado/uvoluntapp-backend`.
+
+Los hooks de Git aplican lo mismo en local: pre-commit revisa el formato, commit-msg exige `tipo(PUCB-n): descripción` y pre-push compila y corre las pruebas unitarias y de contrato.
+
 El hook de pre-commit comprueba el formato. Si señala cambios, ejecuta `dotnet format`, revisa el diff y añade los archivos corregidos al commit.

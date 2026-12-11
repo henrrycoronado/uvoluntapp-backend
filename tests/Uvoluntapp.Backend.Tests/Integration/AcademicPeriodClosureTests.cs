@@ -5,6 +5,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Integration;
 
+[Trait("Module", "M2")]
+[Trait("Layer", "Integration")]
 public sealed class AcademicPeriodClosureTests(PostgresFixture fixture) : IClassFixture<PostgresFixture>
 {
     [Fact]

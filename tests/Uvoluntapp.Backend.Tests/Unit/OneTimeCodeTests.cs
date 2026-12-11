@@ -7,6 +7,8 @@ using Xunit;
 
 namespace Uvoluntapp.Backend.Tests.Unit;
 
+[Trait("Module", "M1")]
+[Trait("Layer", "Unit")]
 public class OneTimeCodeTests
 {
     private static readonly DateTimeOffset _createdAt = new(2026, 11, 19, 8, 0, 0, TimeSpan.Zero);

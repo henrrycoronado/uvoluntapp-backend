@@ -6,7 +6,11 @@
 #   - API:        http://localhost:5207 (API_PORT)
 #   - Mailpit:    SMTP 1025 (MAILPIT_SMTP_PORT) y UI http://localhost:8025 (MAILPIT_UI_PORT)
 #
-# Uso: docker compose up -d postgres redis mailpit
+# Uso:
+#   docker compose up -d postgres redis mailpit     -> servicios para correr la API con dotnet run
+#   docker compose up -d --build                     -> además la API en contenedor
+#   docker compose --profile web up -d --build       -> además el portal web (repo hermano ../uvoluntapp-web)
+#   docker compose --profile web down                -> bajar todo al terminar (los datos quedan en los volúmenes)
 
 name: uvoluntapp-local
 
@@ -86,6 +90,20 @@ services:
         condition: service_healthy
       mailpit:
         condition: service_healthy
+
+  web:
+    profiles: ["web"]
+    build:
+      context: ../uvoluntapp-web
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: http://localhost:${API_PORT:-5207}/api/v1
+      GOOGLE_CLIENT_ID: ${GOOGLE_WEB_CLIENT_ID:-}
+    ports:
+      - "${WEB_PORT:-5173}:8080"
+    depends_on:
+      - api
 
 volumes:
   pgdata:
