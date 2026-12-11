@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="124" failures="0" errors="0" time="23.841747513">
+    <testsuite name="src/features/auth/CodeBoxes.test.tsx" timestamp="2026-12-11T08:22:19.577Z" hostname="torix" tests="3" failures="0" errors="0" skipped="0" time="0.231178708">
+        <testcase classname="src/features/auth/CodeBoxes.test.tsx" name="CodeBoxes &gt; escribe un dígito por casilla, avanza solo e ignora lo que no es número" time="0.141907148">
+        </testcase>
+        <testcase classname="src/features/auth/CodeBoxes.test.tsx" name="CodeBoxes &gt; al pegar un código completo reparte los seis dígitos" time="0.042251783">
+        </testcase>
+        <testcase classname="src/features/auth/CodeBoxes.test.tsx" name="CodeBoxes &gt; Backspace en una casilla vacía vuelve a la anterior y la borra" time="0.036685004">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/auth/screens/AuthFlows.test.tsx" timestamp="2026-12-11T08:22:19.579Z" hostname="torix" tests="18" failures="0" errors="0" skipped="0" time="3.17693007">
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="OtpPage (HU-M1-01) &gt; sin registro en curso pide crear la cuenta primero" time="0.090790624">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="OtpPage (HU-M1-01) &gt; una cuenta institucional verificada entra con sesión" time="0.532907961">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="OtpPage (HU-M1-01) &gt; una cuenta externa pasa a completar sus datos sin sesión" time="0.147039543">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="OtpPage (HU-M1-01) &gt; un código incorrecto o vencido lo explica" time="0.272326505">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="ForgotPasswordPage (HU-M1-09) &gt; valida el correo sin llamar a la API" time="0.131245195">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="ForgotPasswordPage (HU-M1-09) &gt; envía el correo y sigue a restablecer con el correo en el enlace" time="0.124630345">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="ForgotPasswordPage (HU-M1-09) &gt; con demasiados intentos pide esperar" time="0.10685769">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="CompleteRegistrationPage (HU-M1-01, HU-M1-12) &gt; sin correo verificado manda a iniciar sesión" time="0.013848173">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="CompleteRegistrationPage (HU-M1-01, HU-M1-12) &gt; exige los datos de la solicitud y los envía limpios" time="0.192424095">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="CompleteRegistrationPage (HU-M1-01, HU-M1-12) &gt; si la verificación venció pide iniciar sesión de nuevo" time="0.16977476">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="PendingReviewPage (HU-M1-12) &gt; explica que la cuenta espera revisión y vuelve al acceso" time="0.069386434">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="ReapplyPage (HU-M1-12) &gt; sin cuenta en curso pide iniciar sesión" time="0.018819162">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="ReapplyPage (HU-M1-12) &gt; muestra el motivo del rechazo y reenvía con la contraseña recibida del inicio de sesión" time="0.17438241">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="ReapplyPage (HU-M1-12) &gt; antes de las 12 h indica desde cuándo puede volver a postular" time="0.273833517">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="ReapplyPage (HU-M1-12) &gt; sin contraseña no envía, y con una incorrecta lo dice" time="0.286215056">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="CreatePasswordPage (HU-M1-08) &gt; toma el correo del enlace, admite solo dígitos en el código y abre sesión" time="0.174295885">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="CreatePasswordPage (HU-M1-08) &gt; una cuenta externa pendiente queda en revisión, y un código vencido lo explica" time="0.226668274">
+        </testcase>
+        <testcase classname="src/features/auth/screens/AuthFlows.test.tsx" name="CreatePasswordPage (HU-M1-08) &gt; no envía si las contraseñas no coinciden" time="0.157064948">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/auth/screens/CompleteGoogleProfilePage.test.tsx" timestamp="2026-12-11T08:22:19.583Z" hostname="torix" tests="2" failures="0" errors="0" skipped="0" time="0.958806975">
+        <testcase classname="src/features/auth/screens/CompleteGoogleProfilePage.test.tsx" name="CompleteGoogleProfilePage &gt; sin token de Google pide volver a iniciar sesión" time="0.085143782">
+        </testcase>
+        <testcase classname="src/features/auth/screens/CompleteGoogleProfilePage.test.tsx" name="CompleteGoogleProfilePage &gt; valida el teléfono y repite la solicitud con el mismo token y los datos completados" time="0.866158122">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/auth/screens/LoginPage.test.tsx" timestamp="2026-12-11T08:22:19.583Z" hostname="torix" tests="4" failures="0" errors="0" skipped="0" time="1.19258555">
+        <testcase classname="src/features/auth/screens/LoginPage.test.tsx" name="LoginPage &gt; muestra un mensaje claro cuando las credenciales no son válidas" time="0.612067842">
+        </testcase>
+        <testcase classname="src/features/auth/screens/LoginPage.test.tsx" name="LoginPage &gt; guarda la sesión cuando el inicio de sesión es correcto" time="0.178942407">
+        </testcase>
+        <testcase classname="src/features/auth/screens/LoginPage.test.tsx" name="LoginPage &gt; lleva a crear contraseña cuando la cuenta se creó con Google" time="0.166307357">
+        </testcase>
+        <testcase classname="src/features/auth/screens/LoginPage.test.tsx" name="LoginPage &gt; informa cuándo podrá volver a postular una cuenta rechazada" time="0.229893809">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/auth/screens/RegisterPage.test.tsx" timestamp="2026-12-11T08:22:19.584Z" hostname="torix" tests="2" failures="0" errors="0" skipped="0" time="1.033573834">
+        <testcase classname="src/features/auth/screens/RegisterPage.test.tsx" name="RegisterPage &gt; valida en el cliente y enfoca el primer campo con error" time="0.616745684">
+        </testcase>
+        <testcase classname="src/features/auth/screens/RegisterPage.test.tsx" name="RegisterPage &gt; envía el teléfono y pasa a verificar el correo" time="0.41054971">
+            <system-err>
+An update to RegisterPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/auth/screens/ResetPasswordPage.test.tsx" timestamp="2026-12-11T08:22:19.585Z" hostname="torix" tests="2" failures="0" errors="0" skipped="0" time="1.150417214">
+        <testcase classname="src/features/auth/screens/ResetPasswordPage.test.tsx" name="ResetPasswordPage &gt; envía correo, código y contraseña nueva, y confirma el cambio" time="0.768428834">
+        </testcase>
+        <testcase classname="src/features/auth/screens/ResetPasswordPage.test.tsx" name="ResetPasswordPage &gt; avisa cuando el código es incorrecto o venció" time="0.374778992">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/console/access.test.ts" timestamp="2026-12-11T08:22:19.586Z" hostname="torix" tests="6" failures="0" errors="0" skipped="0" time="0.023317283">
+        <testcase classname="src/features/console/access.test.ts" name="matriz de acceso de la consola &gt; periodos es solo del ADMIN e inscripciones está activa para quien gestiona" time="0.009372596">
+        </testcase>
+        <testcase classname="src/features/console/access.test.ts" name="matriz de acceso de la consola &gt; el ADMIN gestiona todo y revisa la auditoría" time="0.00143286">
+        </testcase>
+        <testcase classname="src/features/console/access.test.ts" name="matriz de acceso de la consola &gt; el líder de programa gestiona roles de su programa pero no aprueba cuentas ni promueve administradores" time="0.000745265">
+        </testcase>
+        <testcase classname="src/features/console/access.test.ts" name="matriz de acceso de la consola &gt; el líder operativo revisa y registra, sin reportes" time="0.00137985">
+        </testcase>
+        <testcase classname="src/features/console/access.test.ts" name="matriz de acceso de la consola &gt; M2: actividades y agregación están activas; gestionan ADMIN y PL, el operativo revisa" time="0.00175914">
+        </testcase>
+        <testcase classname="src/features/console/access.test.ts" name="matriz de acceso de la consola &gt; un voluntario no ve secciones de la consola" time="0.002710667">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/console/sections/ActivitiesSection.test.tsx" timestamp="2026-12-11T08:22:19.587Z" hostname="torix" tests="3" failures="0" errors="0" skipped="0" time="1.250243765">
+        <testcase classname="src/features/console/sections/ActivitiesSection.test.tsx" name="ActivitiesSection &gt; el líder que gestiona ve crear, editar y publicar, pero no mover" time="0.769750002">
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivitiesSection.test.tsx" name="ActivitiesSection &gt; el ADMIN puede reprogramar una actividad publicada" time="0.24920218">
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivitiesSection.test.tsx" name="ActivitiesSection &gt; el líder operativo solo consulta" time="0.223883557">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/console/sections/ActivityDetail.test.tsx" timestamp="2026-12-11T08:22:19.588Z" hostname="torix" tests="13" failures="0" errors="0" skipped="0" time="1.958843321">
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="ActivityDetail · transiciones (HU-M2-06) &gt; un borrador se publica con doble confirmación y se descarta" time="0.854321669">
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="ActivityDetail · transiciones (HU-M2-06) &gt; cancelar exige motivo" time="0.180906076">
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="ActivityDetail · transiciones (HU-M2-06) &gt; en ejecución solo se finaliza; finalizada o cancelada no se edita" time="0.069854332">
+            <system-err>
+An update to RescheduleHistory inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to ProgramDelegations inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="ActivityDetail · transiciones (HU-M2-06) &gt; con grupos el registro previo indica cupo por grupo (HU-M2-05)" time="0.03636179">
+            <system-err>
+An update to EnrollmentList inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to RescheduleHistory inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to ProgramDelegations inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="ActivityDetail · transiciones (HU-M2-06) &gt; quien no gestiona solo consulta" time="0.026792681">
+            <system-err>
+An update to RescheduleHistory inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="ActivityDetail · transiciones (HU-M2-06) &gt; un rechazo del servidor se explica sin cambiar el estado" time="0.226758586">
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="ActivityDetail · reprogramación (HU-M2-07, HU-M2-10) &gt; revisa conflictos, los muestra y reprograma con motivo" time="0.185106471">
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="ActivityDetail · reprogramación (HU-M2-07, HU-M2-10) &gt; muestra el historial con horario anterior, nuevo y motivo" time="0.032230396">
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="Equipo y delegaciones (HU-M2-12) &gt; el líder ve líderes de programa y delegaciones; solo revoca delegaciones y no suma líderes" time="0.063195018">
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="Equipo y delegaciones (HU-M2-12) &gt; el ADMIN suma un líder de programa" time="0.138170294">
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="Equipo y delegaciones (HU-M2-12) &gt; en un programa ajeno solo consulta" time="0.019957232">
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="Equipo y delegaciones (HU-M2-12) &gt; en una actividad del programa se delega como líder operativo a una cuenta activa" time="0.063317301">
+        </testcase>
+        <testcase classname="src/features/console/sections/ActivityDetail.test.tsx" name="Equipo y delegaciones (HU-M2-12) &gt; en una actividad libre el ADMIN asigna un líder responsable" time="0.052457591">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/console/sections/AdminSections.test.tsx" timestamp="2026-12-11T08:22:19.590Z" hostname="torix" tests="10" failures="0" errors="0" skipped="0" time="1.461579788">
+        <testcase classname="src/features/console/sections/AdminSections.test.tsx" name="ApprovalsSection (HU-M1-12) &gt; muestra los datos de la solicitud y aprueba con doble confirmación" time="0.445223795">
+        </testcase>
+        <testcase classname="src/features/console/sections/AdminSections.test.tsx" name="ApprovalsSection (HU-M1-12) &gt; el rechazo exige motivo y lo envía" time="0.231625927">
+        </testcase>
+        <testcase classname="src/features/console/sections/AdminSections.test.tsx" name="ApprovalsSection (HU-M1-12) &gt; avisa si la solicitud ya fue resuelta por otro ADMIN" time="0.160161528">
+        </testcase>
+        <testcase classname="src/features/console/sections/AdminSections.test.tsx" name="ApprovalsSection (HU-M1-12) &gt; sin solicitudes lo dice" time="0.018674387">
+        </testcase>
+        <testcase classname="src/features/console/sections/AdminSections.test.tsx" name="AdminGrantsSection (HU-M1-11) &gt; solo ofrece promover a cuentas activas distintas de la propia y crea la solicitud" time="0.139234464">
+        </testcase>
+        <testcase classname="src/features/console/sections/AdminSections.test.tsx" name="AdminGrantsSection (HU-M1-11) &gt; cuenta las aprobaciones y no deja aprobar dos veces al mismo ADMIN" time="0.084829385">
+        </testcase>
+        <testcase classname="src/features/console/sections/AdminSections.test.tsx" name="AdminGrantsSection (HU-M1-11) &gt; otro ADMIN registra su aprobación" time="0.218398803">
+        </testcase>
+        <testcase classname="src/features/console/sections/AdminSections.test.tsx" name="AuditSection (HU-M1-06) &gt; traduce operación, recurso, responsable y motivo" time="0.083060055">
+        </testcase>
+        <testcase classname="src/features/console/sections/AdminSections.test.tsx" name="AuditSection (HU-M1-06) &gt; las acciones de planificación de M2 también se leen en español (PUCB-125)" time="0.045732452">
+        </testcase>
+        <testcase classname="src/features/console/sections/AdminSections.test.tsx" name="AuditSection (HU-M1-06) &gt; sin permiso muestra el error del servidor" time="0.02556491">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/console/sections/ParticipationForm.test.tsx" timestamp="2026-12-11T08:22:19.591Z" hostname="torix" tests="5" failures="0" errors="0" skipped="0" time="0.618708751">
+        <testcase classname="src/features/console/sections/ParticipationForm.test.tsx" name="validateParticipation &gt; acepta una configuración vacía o con turnos válidos" time="0.010388154">
+        </testcase>
+        <testcase classname="src/features/console/sections/ParticipationForm.test.tsx" name="validateParticipation &gt; rechaza turnos sin nombre, repetidos, invertidos o fuera del horario" time="0.001736156">
+        </testcase>
+        <testcase classname="src/features/console/sections/ParticipationForm.test.tsx" name="validateParticipation &gt; exige coordenadas completas y en rango" time="0.000794699">
+        </testcase>
+        <testcase classname="src/features/console/sections/ParticipationForm.test.tsx" name="validateParticipation &gt; convierte el borrador al cuerpo de la API" time="0.002625666">
+        </testcase>
+        <testcase classname="src/features/console/sections/ParticipationForm.test.tsx" name="ParticipationForm &gt; no envía con errores y guarda por PUT cuando es válido" time="0.593225055">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/console/sections/PeriodsSection.test.tsx" timestamp="2026-12-11T08:22:19.592Z" hostname="torix" tests="4" failures="0" errors="0" skipped="0" time="0.676813875">
+        <testcase classname="src/features/console/sections/PeriodsSection.test.tsx" name="PeriodsSection &gt; sugiere el nombre del sucesor" time="0.003894815">
+        </testcase>
+        <testcase classname="src/features/console/sections/PeriodsSection.test.tsx" name="PeriodsSection &gt; cierra el periodo activo con el nombre del sucesor tras confirmar" time="0.445374401">
+        </testcase>
+        <testcase classname="src/features/console/sections/PeriodsSection.test.tsx" name="PeriodsSection &gt; no permite un sucesor con el mismo nombre" time="0.082592197">
+        </testcase>
+        <testcase classname="src/features/console/sections/PeriodsSection.test.tsx" name="PeriodsSection &gt; muestra el motivo cuando el servidor bloquea el cierre" time="0.137135078">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/console/sections/ProgramsSection.test.tsx" timestamp="2026-12-11T08:22:19.592Z" hostname="torix" tests="5" failures="0" errors="0" skipped="0" time="1.652808173">
+        <testcase classname="src/features/console/sections/ProgramsSection.test.tsx" name="ProgramsSection &gt; muestra las cifras por estado y una tarjeta por programa" time="0.431449342">
+        </testcase>
+        <testcase classname="src/features/console/sections/ProgramsSection.test.tsx" name="ProgramsSection &gt; filtra por estado y por nombre" time="0.364192932">
+        </testcase>
+        <testcase classname="src/features/console/sections/ProgramsSection.test.tsx" name="ProgramsSection &gt; solo el ADMIN ve &quot;Crear programa&quot;; el líder solo gestiona los suyos" time="0.124575811">
+        </testcase>
+        <testcase classname="src/features/console/sections/ProgramsSection.test.tsx" name="ProgramsSection &gt; crea un programa en borrador y sube la portada elegida" time="0.493525616">
+        </testcase>
+        <testcase classname="src/features/console/sections/ProgramsSection.test.tsx" name="ProgramsSection &gt; abre la ficha de un programa que gestiona con sus acciones de estado" time="0.229840557">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/console/sections/RolesSection.test.tsx" timestamp="2026-12-11T08:22:19.593Z" hostname="torix" tests="1" failures="0" errors="0" skipped="0" time="0.873988079">
+        <testcase classname="src/features/console/sections/RolesSection.test.tsx" name="RolesSection &gt; el líder de programa delega a un operativo sobre una actividad, no sobre el programa" time="0.86561429">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/console/sections/UsersSection.test.tsx" timestamp="2026-12-11T08:22:19.593Z" hostname="torix" tests="3" failures="0" errors="0" skipped="0" time="0.774562671">
+        <testcase classname="src/features/console/sections/UsersSection.test.tsx" name="UsersSection &gt; ya no ofrece verificación manual: la verificación es automática o por reemplazo de correo" time="0.442822767">
+        </testcase>
+        <testcase classname="src/features/console/sections/UsersSection.test.tsx" name="UsersSection &gt; el ADMIN suspende con motivo y reactiva una cuenta" time="0.280584435">
+        </testcase>
+        <testcase classname="src/features/console/sections/UsersSection.test.tsx" name="UsersSection &gt; un líder solo revisa: ve la verificación pero no las acciones" time="0.042930432">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/planning/ActivityForm.test.tsx" timestamp="2026-12-11T08:22:19.594Z" hostname="torix" tests="9" failures="0" errors="0" skipped="0" time="2.046951732">
+        <testcase classname="src/features/planning/ActivityForm.test.tsx" name="ActivityForm &gt; el cupo solo se habilita con registro previo y se borra al desmarcarlo" time="0.323320117">
+        </testcase>
+        <testcase classname="src/features/planning/ActivityForm.test.tsx" name="ActivityForm &gt; muestra lugar o enlace según la modalidad" time="0.271599746">
+        </testcase>
+        <testcase classname="src/features/planning/ActivityForm.test.tsx" name="ActivityForm &gt; solo el ADMIN ve la opción de actividad libre y su etiqueta de grupo" time="0.384311441">
+        </testcase>
+        <testcase classname="src/features/planning/ActivityForm.test.tsx" name="ActivityForm &gt; una actividad publicada bloquea título, horario, modalidad y registro" time="0.093320547">
+        </testcase>
+        <testcase classname="src/features/planning/ActivityForm.test.tsx" name="ActivityForm &gt; repite las reglas del dominio" time="0.004900574">
+        </testcase>
+        <testcase classname="src/features/planning/ActivityForm.test.tsx" name="ActivityForm &gt; no envía si hay errores y envía la configuración limpia si es válida" time="0.387590037">
+            <system-err>
+An update to ActivityForm inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/features/planning/ActivityForm.test.tsx" name="ActivityForm &gt; advierte solapamientos y guarda solo al confirmar" time="0.279927828">
+            <system-err>
+An update to ActivityForm inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/features/planning/ActivityForm.test.tsx" name="ActivityForm &gt; al crear acepta una imagen válida y la entrega junto con el borrador" time="0.252012966">
+        </testcase>
+        <testcase classname="src/features/planning/ActivityForm.test.tsx" name="ActivityForm &gt; rechaza una imagen que no es JPG, PNG o WebP" time="0.039593836">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/planning/CatalogExplorer.test.tsx" timestamp="2026-12-11T08:22:19.595Z" hostname="torix" tests="1" failures="0" errors="0" skipped="0" time="0.192129055">
+        <testcase classname="src/features/planning/CatalogExplorer.test.tsx" name="catálogo público &gt; lista actividades publicadas sin enviar token" time="0.185370693">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/planning/EnrollmentPanel.test.tsx" timestamp="2026-12-11T08:22:19.596Z" hostname="torix" tests="6" failures="0" errors="0" skipped="0" time="0.467497146">
+        <testcase classname="src/features/planning/EnrollmentPanel.test.tsx" name="EnrollmentPanel &gt; sin inscripción previa no ofrece botón" time="0.045803377">
+        </testcase>
+        <testcase classname="src/features/planning/EnrollmentPanel.test.tsx" name="EnrollmentPanel &gt; sin sesión invita a iniciarla" time="0.186462235">
+        </testcase>
+        <testcase classname="src/features/planning/EnrollmentPanel.test.tsx" name="EnrollmentPanel &gt; una actividad cancelada es solo consulta" time="0.007273349">
+        </testcase>
+        <testcase classname="src/features/planning/EnrollmentPanel.test.tsx" name="EnrollmentPanel &gt; con turnos exige elegir uno antes de inscribirse y envía su groupId" time="0.150473042">
+        </testcase>
+        <testcase classname="src/features/planning/EnrollmentPanel.test.tsx" name="EnrollmentPanel &gt; traduce el rechazo por cupo agotado" time="0.050153716">
+        </testcase>
+        <testcase classname="src/features/planning/EnrollmentPanel.test.tsx" name="EnrollmentPanel &gt; con inscripción vigente muestra el estado y permite cancelar" time="0.019647354">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/planning/PlanningViews.test.tsx" timestamp="2026-12-11T08:22:19.596Z" hostname="torix" tests="6" failures="0" errors="0" skipped="0" time="1.166244717">
+        <testcase classname="src/features/planning/PlanningViews.test.tsx" name="ActivityCalendar (HU-M2-08) &gt; ubica cada actividad en su día en hora de Bolivia y abre su detalle" time="0.522145897">
+        </testcase>
+        <testcase classname="src/features/planning/PlanningViews.test.tsx" name="ActivityCalendar (HU-M2-08) &gt; navega entre meses" time="0.271785449">
+        </testcase>
+        <testcase classname="src/features/planning/PlanningViews.test.tsx" name="ActivityDetailView (HU-M2-05, HU-M2-08) &gt; una actividad SIMPLE no muestra cupos ni inscripción, y los requisitos vacíos dicen &quot;Ninguna&quot;" time="0.088216416">
+        </testcase>
+        <testcase classname="src/features/planning/PlanningViews.test.tsx" name="ActivityDetailView (HU-M2-05, HU-M2-08) &gt; con grupos muestra disponibilidad por grupo y el multi-registro; sin sesión invita a iniciarla" time="0.058236394">
+        </testcase>
+        <testcase classname="src/features/planning/PlanningViews.test.tsx" name="ActivityDetailView (HU-M2-05, HU-M2-08) &gt; una actividad cancelada solo se consulta, y la virtual no muestra lugar" time="0.032626618">
+        </testcase>
+        <testcase classname="src/features/planning/PlanningViews.test.tsx" name="LandingPage · catálogo público sin sesión (HU-M2-08) &gt; muestra actividades y programas publicados sin enviar token y lleva al registro" time="0.185685982">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/profile/EmailSettings.test.tsx" timestamp="2026-12-11T08:22:19.597Z" hostname="torix" tests="2" failures="0" errors="0" skipped="0" time="0.83115899">
+        <testcase classname="src/features/profile/EmailSettings.test.tsx" name="EmailSettings · cambio de correo de acceso &gt; con contraseña incorrecta (403 INVALID_PASSWORD) avisa sin renovar ni cerrar la sesión" time="0.565960057">
+        </testcase>
+        <testcase classname="src/features/profile/EmailSettings.test.tsx" name="EmailSettings · cambio de correo de acceso &gt; un 403 sin el código INVALID_PASSWORD muestra el mensaje del servidor" time="0.258252543">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/profile/ProfileSection.test.tsx" timestamp="2026-12-11T08:22:19.598Z" hostname="torix" tests="5" failures="0" errors="0" skipped="0" time="1.471003571">
+        <testcase classname="src/features/profile/ProfileSection.test.tsx" name="ProfileSection (HU-M1-05) &gt; muestra estado, verificación y roles vigentes por jerarquía" time="0.174512917">
+        </testcase>
+        <testcase classname="src/features/profile/ProfileSection.test.tsx" name="ProfileSection (HU-M1-05) &gt; guarda solo los campos autorizados, limpios, y avisa al terminar" time="0.511419611">
+        </testcase>
+        <testcase classname="src/features/profile/ProfileSection.test.tsx" name="ProfileSection (HU-M1-05) &gt; valida nombres y teléfono antes de llamar a la API" time="0.332786592">
+        </testcase>
+        <testcase classname="src/features/profile/ProfileSection.test.tsx" name="ProfileSection (HU-M1-05) &gt; un error del servidor se muestra legible" time="0.209088235">
+        </testcase>
+        <testcase classname="src/features/profile/ProfileSection.test.tsx" name="ChangeEmailAction · cambio de correo por ADMIN (HU-M1-13) &gt; exige un correo válido distinto del actual y un motivo" time="0.236001996">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/api/http.test.ts" timestamp="2026-12-11T08:22:19.598Z" hostname="torix" tests="4" failures="0" errors="0" skipped="0" time="0.037790052">
+        <testcase classname="src/shared/api/http.test.ts" name="request &gt; renueva la sesión una vez ante un 401 y reintenta con el token nuevo" time="0.021863983">
+        </testcase>
+        <testcase classname="src/shared/api/http.test.ts" name="request &gt; no rompe con respuestas que no son JSON" time="0.004941803">
+        </testcase>
+        <testcase classname="src/shared/api/http.test.ts" name="fetchImage &gt; descarga sin cookies y con la sesión en Authorization, para que R2 no exija Allow-Credentials" time="0.006079372">
+        </testcase>
+        <testcase classname="src/shared/api/http.test.ts" name="fetchImage &gt; devuelve null si la imagen no existe" time="0.001036728">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/session/capabilities.test.ts" timestamp="2026-12-11T08:22:19.599Z" hostname="torix" tests="4" failures="0" errors="0" skipped="0" time="0.015762909">
+        <testcase classname="src/shared/session/capabilities.test.ts" name="capabilitiesOf &gt; un voluntario sin roles no abre la consola" time="0.004727306">
+        </testcase>
+        <testcase classname="src/shared/session/capabilities.test.ts" name="capabilitiesOf &gt; el líder de programa conoce los programas que lidera" time="0.002666943">
+        </testcase>
+        <testcase classname="src/shared/session/capabilities.test.ts" name="capabilitiesOf &gt; un líder sin programa abre la consola pero no lidera ningún programa" time="0.000687375">
+        </testcase>
+        <testcase classname="src/shared/session/capabilities.test.ts" name="capabilitiesOf &gt; un rol revocado no da capacidades" time="0.000832882">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/ui/ImageField/ImageField.test.tsx" timestamp="2026-12-11T08:22:19.600Z" hostname="torix" tests="4" failures="0" errors="0" skipped="0" time="0.316220688">
+        <testcase classname="src/shared/ui/ImageField/ImageField.test.tsx" name="ImageField &gt; valida formato y peso antes de subir" time="0.004499403">
+        </testcase>
+        <testcase classname="src/shared/ui/ImageField/ImageField.test.tsx" name="ImageField &gt; sin imagen ofrece subir y envía el archivo por PUT multipart" time="0.217968666">
+        </testcase>
+        <testcase classname="src/shared/ui/ImageField/ImageField.test.tsx" name="ImageField &gt; rechaza un archivo que no es imagen sin llamar a la API" time="0.074607387">
+        </testcase>
+        <testcase classname="src/shared/ui/ImageField/ImageField.test.tsx" name="ImageField &gt; sin permiso de edición no muestra controles" time="0.012143737">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/ui/TextField/TextField.test.tsx" timestamp="2026-12-11T08:22:19.600Z" hostname="torix" tests="2" failures="0" errors="0" skipped="0" time="0.262630596">
+        <testcase classname="src/shared/ui/TextField/TextField.test.tsx" name="TextField &gt; muestra y oculta la contraseña con un botón accesible" time="0.248581471">
+        </testcase>
+        <testcase classname="src/shared/ui/TextField/TextField.test.tsx" name="TextField &gt; no agrega el botón a otros campos" time="0.005871228">
+        </testcase>
+    </testsuite>
+</testsuites>

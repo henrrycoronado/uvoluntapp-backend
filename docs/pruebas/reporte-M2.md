@@ -4,7 +4,7 @@ Ejecución del 11/12/2026 sobre la rama `feat/PUCB-254-m1-m2-completo` de los tr
 
 Herramientas: xUnit con Testcontainers (PostgreSQL efímero) en la API, Vitest y Testing Library en la web, Jest y React Native Testing Library en el móvil. La CI (`ci.yml`) repite estas pruebas en cada pull request y exige `ci-gate`. Además, los recorridos de extremo a extremo locales contra el compose (`scripts/e2e`) pasan 74 de 74.
 
-Totales de la ejecución: API 348 pruebas (cobertura 89,1 % de líneas), web 123 (73,8 %) y móvil 69 (78,4 %).
+Totales de la ejecución: API 348 pruebas (cobertura 91,5 % de líneas), web 124 (73,9 %) y móvil 69 (78,6 %).
 
 ## Resumen por historia
 
@@ -14,8 +14,8 @@ Totales de la ejecución: API 348 pruebas (cobertura 89,1 % de líneas), web 123
 | HU-M2-02 | PUCB-46 | Actividades por periodo | 2 | 2 | 5 | Aprobado |
 | HU-M2-03 | PUCB-47 | Crear actividades vinculadas o independientes | 2 | 7 | 0 | Aprobado |
 | HU-M2-04 | PUCB-48 | Editar planificación en estado permitido | 3 | 0 | 0 | Aprobado |
-| HU-M2-05 | PUCB-49 | Cupo y condiciones informativas | 7 | 9 | 5 | Aprobado |
-| HU-M2-06 | PUCB-50 | Transiciones de estado | 8 | 5 | 0 | Aprobado |
+| HU-M2-05 | PUCB-49 | Cupo y condiciones informativas | 7 | 10 | 5 | Aprobado |
+| HU-M2-06 | PUCB-50 | Transiciones de estado | 8 | 6 | 0 | Aprobado |
 | HU-M2-07 | PUCB-51 | Reprogramar con historial | 3 | 3 | 0 | Aprobado |
 | HU-M2-08 | PUCB-52 | Catálogo público y calendario | 2 | 7 | 13 | Aprobado |
 | HU-M2-10 | PUCB-54 | Advertir solapamientos | 3 | 3 | 0 | Aprobado |
@@ -77,6 +77,7 @@ Una misma prueba puede respaldar más de una historia cuando el criterio es comp
 - API: `PlanningFlowTests › LastSeatIsAtomicAndCancellationReleasesOnlyItsOwnSeat` — aprobada
 - API: `PlanningFlowTests › ParticipationRulesSeparateSimpleFromSignupActivities` — aprobada
 - API: `PlanningFlowTests › ZeroCapacityRejectsWithoutRecordingAnEnrollment` — aprobada
+- Web: `features/console/sections/ActivityDetail.test.tsx › ActivityDetail · transiciones (HU-M2-06) con grupos el registro previo indica cupo por grupo (HU-M2-05)` — aprobada
 - Web: `features/console/sections/ParticipationForm.test.tsx › ParticipationForm no envía con errores y guarda por PUT cuando es válido` — aprobada
 - Web: `features/console/sections/ParticipationForm.test.tsx › validateParticipation acepta una configuración vacía o con turnos válidos` — aprobada
 - Web: `features/console/sections/ParticipationForm.test.tsx › validateParticipation convierte el borrador al cuerpo de la API` — aprobada
@@ -103,6 +104,7 @@ Una misma prueba puede respaldar más de una historia cuando el criterio es comp
 - API: `PlanningFlowTests › InvalidTransitionsAreRejectedAuditedAndLeaveTheStateUntouched` — aprobada
 - API: `PlanningFlowTests › RescheduleWarnsAboutOverlapsAndPublishedActivitiesStartAutomaticallyOnce` — aprobada
 - Web: `features/console/sections/ActivityDetail.test.tsx › ActivityDetail · transiciones (HU-M2-06) cancelar exige motivo` — aprobada
+- Web: `features/console/sections/ActivityDetail.test.tsx › ActivityDetail · transiciones (HU-M2-06) con grupos el registro previo indica cupo por grupo (HU-M2-05)` — aprobada
 - Web: `features/console/sections/ActivityDetail.test.tsx › ActivityDetail · transiciones (HU-M2-06) en ejecución solo se finaliza; finalizada o cancelada no se edita` — aprobada
 - Web: `features/console/sections/ActivityDetail.test.tsx › ActivityDetail · transiciones (HU-M2-06) quien no gestiona solo consulta` — aprobada
 - Web: `features/console/sections/ActivityDetail.test.tsx › ActivityDetail · transiciones (HU-M2-06) un borrador se publica con doble confirmación y se descarta` — aprobada

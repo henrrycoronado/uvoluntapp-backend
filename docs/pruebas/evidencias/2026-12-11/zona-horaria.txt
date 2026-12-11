@@ -1,0 +1,10 @@
+== API con TZ=UTC
+Passed!  - Failed:     0, Passed:   348, Skipped:     0, Total:   348, Duration: 23 s - Uvoluntapp.Backend.Tests.dll (net10.0)
+== API con TZ=America/La_Paz
+Passed!  - Failed:     0, Passed:   348, Skipped:     0, Total:   348, Duration: 24 s - Uvoluntapp.Backend.Tests.dll (net10.0)
+== Web con TZ=UTC (vitest fija America/La_Paz en su configuración)
+      Tests  124 passed (124)
+== Móvil con TZ=UTC
+Tests:       69 passed, 69 total
+== Móvil con TZ=America/La_Paz
+Tests:       69 passed, 69 total

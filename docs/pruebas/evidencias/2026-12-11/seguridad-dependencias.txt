@@ -1,0 +1,15 @@
+== API: dotnet list package --vulnerable --include-transitive
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+
+The given project `Uvoluntapp.Backend` has no vulnerable packages given the current sources.
+The given project `Uvoluntapp.Backend.Tests` has no vulnerable packages given the current sources.
+
+== Web: npm audit
+found 0 vulnerabilities
+
+== Móvil: npm audit --omit=dev
+found 0 vulnerabilities

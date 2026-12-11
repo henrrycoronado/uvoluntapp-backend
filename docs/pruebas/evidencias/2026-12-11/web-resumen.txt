@@ -1,0 +1,6 @@
+ Test Files  25 passed (25)
+      Tests  124 passed (124)
+Statements   : 70.5% ( 1549/2197 )
+Branches     : 63.95% ( 1242/1942 )
+Functions    : 65.19% ( 590/905 )
+Lines        : 73.86% ( 1323/1791 )

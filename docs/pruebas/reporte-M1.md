@@ -4,7 +4,7 @@ Ejecución del 11/12/2026 sobre la rama `feat/PUCB-254-m1-m2-completo` de los tr
 
 Herramientas: xUnit con Testcontainers (PostgreSQL efímero) en la API, Vitest y Testing Library en la web, Jest y React Native Testing Library en el móvil. La CI (`ci.yml`) repite estas pruebas en cada pull request y exige `ci-gate`. Además, los recorridos de extremo a extremo locales contra el compose (`scripts/e2e`) pasan 74 de 74.
 
-Totales de la ejecución: API 348 pruebas (cobertura 89,1 % de líneas), web 123 (73,8 %) y móvil 69 (78,4 %).
+Totales de la ejecución: API 348 pruebas (cobertura 91,5 % de líneas), web 124 (73,9 %) y móvil 69 (78,6 %).
 
 ## Resumen por historia
 

@@ -1,0 +1,37 @@
+PASS login admin prueba 1 -> 200 (esperado 200) 
+PASS login admin prueba 2 -> 200 (esperado 200) 
+PASS registro voluntario institucional -> 200 (esperado 200) 
+   codigo OTP recibido en Mailpit: True
+PASS verificar OTP voluntario -> 200 (esperado 200) 
+PASS login voluntario activo -> 200 (esperado 200) 
+PASS registro segundo voluntario -> 200 (esperado 200) 
+PASS login segundo voluntario -> 200 (esperado 200) 
+PASS GET perfil propio -> 200 (esperado 200) 
+PASS PATCH perfil propio -> 200 (esperado 200) 
+PASS admin lista usuarios -> 200 (esperado 200) 
+PASS admin consulta usuario -> 200 (esperado 200) 
+PASS voluntario sin rol NO lista usuarios -> 403 (esperado 403) 
+PASS crear ADMIN directo rechazado (requiere doble aprobación) -> 422 (esperado 422) 
+PASS programa inexistente rechazado -> 422 (esperado 422) 
+PASS asignar líder de programa -> 201 (esperado 201) 
+PASS asignación duplicada rechazada -> 409 (esperado 409) 
+PASS listar asignaciones del usuario -> 200 (esperado 200) 
+PASS consultar asignación -> 200 (esperado 200) 
+PASS revocar asignación -> 200 (esperado 200) 
+PASS revocar dos veces rechazado -> 409 (esperado 409) 
+PASS solicitud de promoción a ADMIN -> 201 (esperado 201) 
+PASS segunda solicitud pendiente rechazada -> 409 (esperado 409) 
+PASS primera aprobación del admin 1 -> 200 (esperado 200) estado=PENDING
+PASS mismo admin aprueba dos veces: rechazado -> 409 (esperado 409) 
+PASS segunda aprobación del admin 2 -> 200 (esperado 200) estado=APPROVED
+PASS el beneficiario ahora es ADMIN -> 200 (esperado 200) roles=['PROGRAM_LEADER', 'ADMIN']
+PASS suspender cuenta -> 200 (esperado 200) 
+PASS cuenta suspendida no inicia sesión -> 422 (esperado 422) 
+PASS reactivar cuenta -> 200 (esperado 200) 
+   esperando 61 s por el límite de inicios de sesión...
+PASS cuenta reactivada inicia sesión -> 200 (esperado 200) 
+PASS consulta de auditoría -> 200 (esperado 200) eventos=20
+PASS auditoría denegada a no admin -> 403 (esperado 403) 
+PASS líder operativo sin actividad (ámbito GLOBAL) rechazado: solo se delega por actividad -> 422 (esperado 422) 
+
+RESULTADO: 33/33 pasan
