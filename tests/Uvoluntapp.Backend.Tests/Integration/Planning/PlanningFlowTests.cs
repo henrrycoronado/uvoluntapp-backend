@@ -26,6 +26,8 @@ namespace Uvoluntapp.Backend.Tests.Integration.Planning;
 public sealed partial class PlanningFlowTests(AuthFixture fixture) : IClassFixture<AuthFixture>
 {
     [Fact]
+    [Trait("HU", "HU-M2-01")]
+    [Trait("HU", "HU-M2-11")]
     public async Task ProgramsFollowTheRoleMatrix()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);
@@ -67,6 +69,8 @@ public sealed partial class PlanningFlowTests(AuthFixture fixture) : IClassFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-03")]
+    [Trait("HU", "HU-M2-08")]
     public async Task ActivitiesFollowTheRoleMatrixAndTheCatalogShowsOnlyPublicData()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);
@@ -110,6 +114,7 @@ public sealed partial class PlanningFlowTests(AuthFixture fixture) : IClassFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-12")]
     public async Task OperativesAreDelegatedOnlyWithinTheirLeadersProgram()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);
@@ -134,6 +139,8 @@ public sealed partial class PlanningFlowTests(AuthFixture fixture) : IClassFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-12")]
+    [Trait("HU", "HU-M1-03")]
     public async Task RevokingTheProgramAssignmentRemovesManagementImmediately()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);
@@ -152,6 +159,9 @@ public sealed partial class PlanningFlowTests(AuthFixture fixture) : IClassFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-06")]
+    [Trait("HU", "HU-M2-07")]
+    [Trait("HU", "HU-M2-10")]
     public async Task RescheduleWarnsAboutOverlapsAndPublishedActivitiesStartAutomaticallyOnce()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);
@@ -199,6 +209,7 @@ public sealed partial class PlanningFlowTests(AuthFixture fixture) : IClassFixtu
     [Fact]
 
     [Trait("Module", "M4")]
+    [Trait("HU", "HU-M2-05")]
     public async Task LastSeatIsAtomicAndCancellationReleasesOnlyItsOwnSeat()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);
@@ -227,6 +238,7 @@ public sealed partial class PlanningFlowTests(AuthFixture fixture) : IClassFixtu
     [Fact]
 
     [Trait("Module", "M4")]
+    [Trait("HU", "HU-M2-05")]
     public async Task GroupEnrollmentChecksEveryActiveIntervalAndAllowsAdjacentSlots()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);
@@ -264,6 +276,7 @@ public sealed partial class PlanningFlowTests(AuthFixture fixture) : IClassFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-01")]
     public async Task CoverUsesPrivateStorageAndChecksResourceAccess()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);
@@ -289,6 +302,7 @@ public sealed partial class PlanningFlowTests(AuthFixture fixture) : IClassFixtu
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-14")]
     public async Task OpenDraftBlocksManualPeriodClosure()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);
@@ -303,6 +317,7 @@ public sealed partial class PlanningFlowTests(AuthFixture fixture) : IClassFixtu
     [Fact]
 
     [Trait("Module", "M4")]
+    [Trait("HU", "HU-M2-05")]
     public async Task ZeroCapacityRejectsWithoutRecordingAnEnrollment()
     {
         var admin = await ClientAsync(AssignedRole.ADMIN, RoleScope.GLOBAL, null);

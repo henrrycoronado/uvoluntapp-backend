@@ -8,6 +8,8 @@ namespace Uvoluntapp.Backend.Tests.Unit;
 
 [Trait("Module", "Core")]
 [Trait("Layer", "Unit")]
+[Trait("HU", "HU-M1-05")]
+[Trait("HU", "HU-M2-01")]
 public sealed class ImageProcessorTests
 {
     [Fact]

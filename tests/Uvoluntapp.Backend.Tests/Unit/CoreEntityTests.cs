@@ -14,6 +14,7 @@ public class CoreEntityTests
     private static readonly DateTime _now = new(2026, 11, 19, 12, 0, 0, DateTimeKind.Utc);
 
     [Fact]
+    [Trait("HU", "HU-M2-11")]
     public void ProgramCanActivateAndDeactivate()
     {
         var program = VolunteerProgram.Create("Voluntariado comunitario", null, "pastoral@ucb.edu.bo", "Sábados 9:00", _now);
@@ -30,6 +31,7 @@ public class CoreEntityTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-11")]
     public void ArchivedProgramIsReadOnly()
     {
         var program = VolunteerProgram.Create("Tutorías", "Apoyo académico", null, null, _now);
@@ -42,6 +44,7 @@ public class CoreEntityTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-06")]
     public void ActivityRejectsInvalidCancellation()
     {
         var activity = Activity.Create(null, Guid.NewGuid(), Plan(), _now);
@@ -50,6 +53,7 @@ public class CoreEntityTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-06")]
     public void PublishedActivityCanBeCancelled()
     {
         var activity = Activity.Create(null, Guid.NewGuid(), Plan(), _now);
@@ -63,6 +67,7 @@ public class CoreEntityTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-05")]
     public void ConfigurationNeverContradictsItself()
     {
         Assert.Throws<DomainRuleViolationException>(() => Activity.Create(null, Guid.NewGuid(), Plan() with { Capacity = 20 }, _now));
@@ -78,6 +83,8 @@ public class CoreEntityTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-03")]
+    [Trait("HU", "HU-M2-06")]
     public void DraftAcceptsIncompleteDataButPublishingNeedsLocationOrLinkByModality()
     {
         var hybrid = Activity.Create(null, Guid.NewGuid(), Plan() with { Modality = ActivityModality.HYBRID, MeetingUrl = null }, _now);
@@ -89,6 +96,7 @@ public class CoreEntityTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-04")]
     public void PublishedActivityOnlyChangesInformativeFieldsAndCapacityGrows()
     {
         var activity = Activity.Create(null, Guid.NewGuid(), Plan() with { RequiresRegistration = true, Capacity = 10 }, _now);
@@ -105,6 +113,7 @@ public class CoreEntityTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-06")]
     public void PublishedActivityStartsAutomaticallyOnceAndFinishesOnlyByHand()
     {
         var activity = Activity.Create(null, Guid.NewGuid(), Plan(), _now);
@@ -122,6 +131,7 @@ public class CoreEntityTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-07")]
     public void RescheduleKeepsBeforeAndAfterAndOnlyFromPublished()
     {
         var authorId = Guid.NewGuid();
@@ -139,6 +149,7 @@ public class CoreEntityTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-06")]
     public void OnlyDraftsCanBeDiscarded()
     {
         var activity = Activity.Create(Guid.NewGuid(), Guid.NewGuid(), Plan(), _now);
@@ -154,6 +165,7 @@ public class CoreEntityTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-05")]
     public void SimpleActivityRejectsSignupConfigurationButAcceptsMapCoordinates()
     {
         var activity = Activity.Create(null, Guid.NewGuid(), Plan(), _now);
@@ -165,6 +177,7 @@ public class CoreEntityTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-14")]
     public void PeriodClosesOnlyAfterItsConfiguredEndAndCreatesAnOpenSuccessor()
     {
         var period = new AcademicPeriod { Label = "I", StartsAt = _now.AddDays(-90), IsActive = true };
@@ -180,6 +193,7 @@ public class CoreEntityTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M2-05")]
     public void SignupWindowEndsAtScheduledStartEvenIfWorkerHasNotRun()
     {
         var activity = Activity.Create(null, Guid.NewGuid(), Plan() with { RequiresRegistration = true }, _now);

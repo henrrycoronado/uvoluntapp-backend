@@ -14,6 +14,7 @@ public class AccountFieldLimitsTests
     private static string Long(int length) => new('a', length);
 
     [Fact]
+    [Trait("HU", "HU-M1-01")]
     public void RegisterAcceptsValuesAtTheLimit()
     {
         var request = new RegisterRequest
@@ -34,6 +35,7 @@ public class AccountFieldLimitsTests
     [InlineData(nameof(RegisterRequest.Password))]
     [InlineData(nameof(RegisterRequest.Phone))]
     [InlineData(nameof(RegisterRequest.Email))]
+    [Trait("HU", "HU-M1-01")]
     public void RegisterRejectsValuesOverTheLimit(string member)
     {
         var request = member switch
@@ -49,6 +51,7 @@ public class AccountFieldLimitsTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-02")]
     public void LoginRejectsOversizedPassword()
     {
         var request = new LoginRequest { Email = "ana@ucb.edu.bo", Password = Long(FieldLimits.Password + 1) };
@@ -57,6 +60,8 @@ public class AccountFieldLimitsTests
     }
 
     [Fact]
+    [Trait("HU", "HU-M1-01")]
+    [Trait("HU", "HU-M1-12")]
     public void ReapplyAndCompleteRegistrationRejectOversizedRelationship()
     {
         var tooLong = Long(FieldLimits.Relationship + 1);

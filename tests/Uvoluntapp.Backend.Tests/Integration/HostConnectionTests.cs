@@ -10,6 +10,7 @@ namespace Uvoluntapp.Backend.Tests.Integration;
 [Collection(nameof(HostConnectionTests))]
 [Trait("Module", "Core")]
 [Trait("Layer", "Integration")]
+[Trait("HU", "Transversal")]
 public sealed class HostConnectionTests : IDisposable
 {
     private const string DefaultKey = "ConnectionStrings__DefaultConnection";

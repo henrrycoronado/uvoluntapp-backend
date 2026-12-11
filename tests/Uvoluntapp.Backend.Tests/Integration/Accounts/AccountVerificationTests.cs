@@ -18,6 +18,7 @@ namespace Uvoluntapp.Backend.Tests.Integration.Accounts;
 
 [Trait("Module", "M1")]
 [Trait("Layer", "Integration")]
+[Trait("HU", "HU-M1-13")]
 public sealed class AccountVerificationTests(AuthFixture fixture) : IClassFixture<AuthFixture>
 {
     [Fact]

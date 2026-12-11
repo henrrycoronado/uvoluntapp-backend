@@ -8,6 +8,7 @@ namespace Uvoluntapp.Backend.Tests.Unit.Accounts;
 
 [Trait("Module", "M1")]
 [Trait("Layer", "Unit")]
+[Trait("HU", "HU-M1-11")]
 public sealed class AdminGrantPolicyTests
 {
     private static readonly Guid _beneficiary = Guid.Parse("00000000-0000-0000-0000-000000000001");
