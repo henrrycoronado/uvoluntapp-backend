@@ -1,229 +1,110 @@
-# U-Voluntapp Backend
+# Uvoluntapp Backend
 
-API REST para la gestión de voluntariado universitario. Digitaliza control de asistencia, asignación de horas sociales y auditoría de becas.
+API de voluntariado de la Pastoral Universitaria de la UCB Santa Cruz. El contrato de `/api/v1` cubre cuentas y roles contextuales (M1), así como periodos académicos, programas y actividades (M2). [Contrato OpenAPI](contracts/openapi.yaml)
 
-## Tech Stack
+## Arranque local
 
-- .NET 10 — API REST con Clean Architecture
-- PostgreSQL 16 — Base de datos relacional
-- Entity Framework Core 9 — ORM
-- ASP.NET Core Identity — Autenticación y gestión de roles
-- Supabase — Storage de evidencias y fotos de perfil
-- Docker — Entorno de desarrollo local
+Necesitas el SDK de .NET 10 y Docker con Compose. Ejecuta los comandos desde la raíz del repositorio. En un checkout nuevo, prepara la configuración y las herramientas locales.
 
-## Estructura del proyecto
-```
-U_VoluntApp_Core/
-├── Program.cs             ← Punto de entrada
-├── Src/                   ← Código fuente principal
-│   ├── Domain/            ← Entidades y lógica central
-│   ├── Application/       ← DTOs e Interfaces de servicio
-│   ├── Infrastructure/    ← Persistencia y servicios externos
-│   └── Presentation/      ← Controladores API
-```
-
-## Requisitos previos
-
-- [Docker Desktop](https://www.docker.com/products/docker-desktop)
-- Credenciales de Supabase para Storage (URL y anon key)
-- [.NET 10 SDK](https://dotnet.microsoft.com/download) solo si vas a ejecutar fuera de Docker o crear migraciones manualmente
-
-## Configuración inicial
-
-### 1. Clonar el repositorio
-```bash
-git clone [url-del-repo]
-cd U-VoluntApp_Core
-dotnet tool restore
-dotnet husky install
-```
-
-### 2. Configurar variables de entorno
 ```bash
 cp .env.example .env
-```
-
-Editar el `.env` con los valores reales. Si vas a usar Docker local, deja `DB_CONNECTION_STRING` apuntando a `postgres_db` y no a `localhost`:
-
-```env
-# Base de datos para Docker local
-POSTGRES_USER=uvoluntapp
-POSTGRES_PASSWORD=change_me_local
-POSTGRES_DB=uvoluntapp
-DB_CONNECTION_STRING=Host=postgres_db;Port=5432;Database=uvoluntapp;Username=uvoluntapp;Password=change_me_local
-
-# JWT
-JWT_SECRET=dev_secret_local_minimo_32_caracteres
-JWT_ISSUER=U_VoluntApp_Core.Src
-JWT_AUDIENCE=UVoluntapp.Client
-JWT_EXPIRY_MINUTES=60
-
-# Supabase (solo Storage)
-SUPABASE_URL=https://tu-proyecto.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=tu_service_role_key
-
-# SuperUsuario del sistema
-SUPERUSER_EMAIL=admin@tu-app.com
-SUPERUSER_PASSWORD=Admin1234
-
-# Entorno local
-ASPNETCORE_ENVIRONMENT=Development
-ASPNETCORE_URLS=http://+:8080
-ENABLE_HTTPS_REDIRECTION=false
-
-CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173,http://localhost:4200
-```
-
-### 3. Levantar el stack local con Docker
-```bash
-docker compose up -d --build
-```
-
-La API quedara disponible en `http://localhost:8080` y Swagger en `http://localhost:8080/swagger` mientras el entorno sea `Development`.
-PostgreSQL queda accesible solo para la API dentro de la red de Docker; no se publica el puerto `5432` al host.
-
-### 4. Plantilla para VPS
-Si quieres desplegar en un VPS usando una imagen ya construida por GitHub Actions, usa `docker-compose.prod.yml`.
-
-Este archivo no compila la aplicación; solo consume la imagen publicada en GHCR. Antes de levantarlo, define en tu `.env` estas variables adicionales:
-
-```env
-API_IMAGE=ghcr.io/henrrycoronado/u-voluntapp-backend:latest
-ASPNETCORE_ENVIRONMENT=Production
-ASPNETCORE_URLS=http://+:8080
-ENABLE_HTTPS_REDIRECTION=false
-```
-
-Luego puedes iniciar el stack con:
-
-```bash
-docker compose --env-file .env.prod -f docker-compose.prod.yml up -d
-```
-
-Si prefieres mantener un archivo separado, crea `.env.prod` a partir de tu `.env` local y sobrescribe `API_IMAGE`, `ASPNETCORE_ENVIRONMENT` y `ENABLE_HTTPS_REDIRECTION` para producción.
-
-En este flujo, Nginx puede hacer el proxy inverso y manejar HTTP/HTTPS, mientras la API se mantiene en HTTP interno.
-
-### 5. Reinicio limpio del stack
-```bash
-docker compose down -v
-docker compose up -d --build
-```
-
-### 6. Ejecutar fuera de Docker, si lo necesitas
-Si quieres correr la API con `dotnet run`, cambia `DB_CONNECTION_STRING` a `Host=localhost;...` en tu `.env` local o usa un perfil distinto para desarrollo sin contenedores.
-
-### 7. GitHub Actions
-
-- `CI` valida restauración, compilación y la configuración del compose en cada pull request y push a `develop` o `master`.
-- `CD` construye la imagen Docker y la publica en GHCR con dos etiquetas: una por rama (`develop` o `latest`) y otra por commit SHA.
-- El VPS no necesita compilar nada; solo debe hacer pull de la imagen y levantar el compose de producción.
-
-### Generar migraciones (EF Core)
-
-Instrucciones para crear y aplicar migraciones usando Entity Framework Core (versión 9). El `DbContext` principal en este proyecto se llama `AppDbContext` (archivo: [Src/Infrastructure/Persistence/AppDbContext.cs](Src/Infrastructure/Persistence/AppDbContext.cs#L1)).
-
-- Asegúrate de tener instalada la herramienta `dotnet-ef`. Puedes instalarla globalmente si no la tienes:
-
-```bash
-dotnet tool install --global dotnet-ef --version 9.*
-# o si prefieres usar una herramienta local definida en `dotnet-tools.json`:
 dotnet tool restore
+dotnet husky install
+dotnet restore
 ```
 
-- Comando típico para crear una nueva migración desde la raíz del repositorio (ejemplo `InitialCreate`):
+En `.env`, elige una contraseña local para `POSTGRES_PASSWORD` y usa el mismo valor en `DB_CONNECTION_STRING`. La API se ejecuta en tu máquina, así que la cadena debe usar `Host=localhost` y el puerto publicado en `POSTGRES_PORT`. Si ya utilizas alguno de los puertos predeterminados, cámbialo en `.env`.
 
 ```bash
-dotnet ef migrations add InitialCreate --context AppDbContext --output-dir Src/Infrastructure/Persistence/Migrations
+docker compose up -d --wait postgres redis mailpit
 ```
 
-- Si tu proyecto de arranque (`Program.cs`) está en un proyecto diferente al que contiene el `DbContext`, usa `--project` y `--startup-project`. Ejemplo:
+| Servicio | Acceso local predeterminado |
+| --- | --- |
+| PostgreSQL 16 | `localhost:5432` |
+| Redis | `localhost:6379` |
+| Mailpit | SMTP en `localhost:1025` y bandeja de entrada en `http://localhost:8025` |
+
+Compose lee `.env`. Para que EF Core y la API usen la misma base de datos, exporta la cadena en la terminal donde ejecutarás ambos comandos. Si ya tienes definida `ConnectionStrings__DefaultConnection`, el host da prioridad a su valor.
 
 ```bash
-dotnet ef migrations add InitialCreate --project Src/Infrastructure --startup-project . --context AppDbContext --output-dir Persistence/Migrations
+export DB_CONNECTION_STRING="$(docker compose config --environment | sed -n 's/^DB_CONNECTION_STRING=//p')"
+dotnet ef database update --project src/Uvoluntapp.Backend
+dotnet run --project src/Uvoluntapp.Backend --launch-profile http
 ```
 
-- Para aplicar las migraciones a la base de datos (desde la raíz):
+Desde otra terminal, comprueba que el host responde. El perfil `http` escucha en el puerto 5207 y `GET /health` devuelve `{"status":"ok"}`.
 
 ```bash
-dotnet ef database update --context AppDbContext
+curl -fsS http://localhost:5207/health
 ```
 
-- Requisitos y notas:
-	- El paquete `Microsoft.EntityFrameworkCore.Design` ya está referenciado en el proyecto (ver [U-VoluntApp_Core.csproj](U-VoluntApp_Core.csproj#L1)).
-	- Si recibes errores relacionados con el proveedor de base de datos, verifica la cadena de conexión en las variables de entorno o `appsettings` y que `Npgsql.EntityFrameworkCore.PostgreSQL` esté instalado.
+Para terminar, detén la API con Ctrl+C y ejecuta `docker compose down`. Los datos se conservan en los volúmenes de Compose.
 
----
+## Desarrollo y verificación
 
-## 6. CORS – Arquitectura Multi-plataforma
+La solución está en `Uvoluntapp.Backend.slnx`. El proyecto en `src/Uvoluntapp.Backend/` contiene las entidades de dominio, la persistencia con EF Core 9 y Npgsql, y el host ASP.NET Core. Para las operaciones protegidas, usa el servicio de autorización por contexto. El permiso depende de la cuenta activa, la operación y el recurso, y se determina por titularidad o por una asignación vigente en el ámbito correspondiente. [Reglas del repositorio](AGENTS.md)
 
-La API está configurada para servir múltiples plataformas web (local o producción) con CORS específico. La variable `CORS_ALLOWED_ORIGINS` controla qué dominios pueden acceder a la API.
+Las pruebas de integración de `tests/Uvoluntapp.Backend.Tests/` crean su propia base PostgreSQL 16 con Testcontainers y necesitan Docker en ejecución.
 
----
-
-## 7. Arquitectura Defensiva y Seguridad
-
-La API implementa validación en **3 capas**:
-1. **Entrada:** `RequestValidationMiddleware` valida formato y tamaño, además de contar con `FluentValidation` para los DTOs.
-2. **Dominio:** Validaciones de negocio robustas en los servicios de aplicación (Ej. Control de cupos en actividades).
-3. **Respuesta:** `ExceptionMiddleware` unifica el formato de error usando el estándar HTTP Problem Details.
-
-### Autorización Declarativa
-El sistema de permisos se maneja de forma declarativa mediante atributos `[Authorize(Roles = "...")]` en los Controladores.
-- **Roles base:** `SuperUser`, `Admin`, `Coordinator`, `Volunteer`.
-- **Swagger:** La documentación OpenAPI detecta automáticamente estos atributos y agrega el candado `🔒 Roles Requeridos:` a cada endpoint en la interfaz de Swagger.
-
----
-
-## 8. Flujo de Storage
-
-- El backend usa un bucket configurable en Supabase para subidas (`STORAGE_UPLOAD_BUCKET`).
-- `Defaults` queda reservado para assets base institucionales (por ejemplo avatares por defecto).
-- Los defaults de dominio se construyen combinando `STORAGE_PUBLIC_BASE_URL` + `STORAGE_DEFAULTS_BUCKET`, evitando URLs hardcodeadas en la BD.
-
----
-
-## 9. Vistas Materializadas y Reportes en Vivo
-
-U-VoluntApp utiliza una arquitectura híbrida para la generación de reportes y analíticas:
-- **Dashboards Globales (Vistas Materializadas):** Para vistas pesadas (historial completo, analítica de programas con miles de registros), PostgreSQL utiliza `MATERIALIZED VIEWS` para dar respuestas instantáneas a los administradores. Estas vistas se refrescan llamando al endpoint reservado `POST /api/v1/reports/refresh`.
-- **Historial Individual (Live Query):** Cuando un voluntario solicita su propio avance (`GET /api/v1/reports/volunteers/me`), el backend ejecuta un cálculo en tiempo real (`LINQ` + `Entity Framework`) sobre sus horas registradas. Esto asegura que el voluntario vea sus horas validadas al instante sin depender del proceso de refresco global.
-
----
-
-## 10. Gestión de Estados y Tipos (Solo SuperUser)
-
-Catálogo administrativo centralizado para definir etapas (states) y categorías (types):
-- `GET / PATCH` en `/api/v1/reference-catalog/states/{stateGroup}`
-- `GET / POST / PATCH` en `/api/v1/reference-catalog/types/{typeGroup}`
-
-**Grupos soportados:**
-- `stateGroup`: `activity`, `program`, `profile`, `enrollment`, `tracking`, `contract`, `role-request`.
-- `typeGroup`: `activity`, `evidence`, `tracking`, `career`, `scholarship`.
-
----
-
-## 11. Flujo de CI/CD (GitHub Actions)
-
-El repositorio incluye pipelines preconfigurados:
-- **CI (Integración Continua):** Valida compilación, restore y formato de código (StyleCop) en PRs hacia `develop`.
-- **CD (Despliegue Continuo):** Construye la imagen Docker y la sube a GHCR.
-- **Secretos:** Revisa el archivo `.env.secrets.example` para saber qué secretos debes configurar en GitHub para que el Action corra correctamente (incluyendo opciones para BD remota o local).
-
----
-
-## 12. Protocolo de reinicio limpio
-
-Usar cuando se quiera borrar todos los datos (incluyendo volumen de BD local) y empezar desde cero:
 ```bash
-docker compose down -v
-docker compose up -d --build
+dotnet build Uvoluntapp.Backend.slnx
+dotnet test
+dotnet format --verify-no-changes
 ```
 
----
+### Pruebas
 
-## 13. Convenciones y Contribución
+Hay tres tipos de prueba en `tests/Uvoluntapp.Backend.Tests/`:
 
-- **GitFlow Estricto:** Ramas principales `main`, `develop`, y feature branches `feature/[nombre]`.
-- **Conventional Commits:** Este repositorio fuerza un formato (`tipo(módulo): descripción`).
-- **Husky & Git Hooks:** Antes de cada commit, se validan las reglas de `dotnet-format` y el mensaje de commit.
+- `Unit/`: reglas de dominio, validaciones y servicios de aplicación, sin base de datos.
+- `Integration/`: la API y la persistencia contra un PostgreSQL 16 real que Testcontainers crea para la prueba. Necesitan Docker.
+- `Contract/`: comprueba que `contracts/openapi.yaml` coincide con los controladores.
+
+`dotnet test` ejecuta todas. Para ejecutar una parte o medir la cobertura, usa `scripts/test-module.sh <módulo> [capa]`:
+
+```bash
+scripts/test-module.sh all                  # todas las pruebas
+scripts/test-module.sh M1                   # todo M1 (también M2, M4 y Core)
+scripts/test-module.sh M2 unit              # solo unitarias de M2 (unit | integration | contract)
+scripts/test-module.sh all contract         # contrato OpenAPI frente a los controladores
+scripts/test-module.sh HU-M1-01             # solo las pruebas de una historia de usuario
+COVERAGE=1 scripts/test-module.sh all       # además deja resultados .trx y cobertura Cobertura en TestResults/
+```
+
+La cobertura excluye las migraciones y el código generado (`coverage.runsettings`). El resumen de cada ejecución queda en `TestResults/<id>/coverage.cobertura.xml` (atributos `line-rate` y `branch-rate`). Las suites pasan con cualquier zona horaria; la CI corre en UTC.
+
+#### Cómo agregar una prueba
+
+1. Colócala en `Unit/`, `Integration/` o `Contract/` según lo que verifica, dentro de la carpeta del área (`Accounts`, `Planning`, `Audit`…).
+2. Etiqueta la clase o el método con el módulo, la capa y la historia que respalda:
+
+   ```csharp
+   [Trait("Module", "M2")]
+   [Trait("Layer", "Integration")]
+   [Trait("HU", "HU-M2-07")]
+   ```
+
+   Usa `HU=Transversal` cuando la prueba no responde a una historia concreta. Estas etiquetas son las que usa `scripts/test-module.sh` y las que permiten rastrear cada criterio de aceptación hasta sus pruebas.
+3. Nombra el método con lo que comprueba, en inglés y como frase (`ZeroCapacityRejectsWithoutRecordingAnEnrollment`).
+4. Antes de subir, ejecuta el módulo afectado; el hook de pre-push corre las unitarias y las de contrato, y la CI corre todas.
+
+## Entorno local con Docker
+
+Los tres repositorios se clonan uno al lado del otro. Desde este, `docker compose up -d --build` levanta PostgreSQL, Redis, Mailpit, la API (http://localhost:5207) y la web (http://localhost:8080). Para bajarlo al terminar: `docker compose down` (los datos se conservan en los volúmenes). La cabecera de `compose.yaml` resume puertos y comandos.
+
+La app móvil usa esa misma API: con el teléfono por USB, `adb reverse tcp:5207 tcp:5207`; por wifi, la IP del equipo en `API_BASE_URL` del `.env` del móvil.
+
+Las migraciones se aplican con `dotnet ef database update` (sección anterior) antes de levantar una versión nueva de la API.
+
+## Despliegue
+
+`compose.deploy.yaml` usa las imágenes que publica la CD en GHCR (`uvoluntapp-backend` y `uvoluntapp-web`) con la etiqueta de versión o de commit, y un `.env.deploy` fuera del repositorio. El despliegue es manual y autorizado; la terminación TLS la hace el proxy inverso del servidor.
+
+## Integración y entrega continuas
+
+`.github/workflows/ci.yml` corre en cada pull request hacia `develop` y `main`: setup, luego lint, build y audit, luego test-unit, test-integration y contract, y al final ci-gate, que es el único control requerido para fusionar. `.github/workflows/cd.yml` corre al fusionar en `develop` o con una etiqueta `v*`: vuelve a pasar la CI sobre ese commit, construye la imagen, la analiza con Trivy y la publica en `ghcr.io/henrrycoronado/uvoluntapp-backend`.
+
+Los hooks de Git aplican lo mismo en local: pre-commit revisa el formato, commit-msg exige `tipo(PUCB-n): descripción` y pre-push compila y corre las pruebas unitarias y de contrato.
+
+El hook de pre-commit comprueba el formato. Si señala cambios, ejecuta `dotnet format`, revisa el diff y añade los archivos corregidos al commit.

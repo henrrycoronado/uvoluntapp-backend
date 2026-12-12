@@ -1,72 +1,118 @@
+# Entorno local completo de Uvoluntapp (desarrollo y pruebas manuales).
+#
+#   docker compose up -d --build     levanta todo: PostgreSQL, Redis, Mailpit, API y web
+#   docker compose ps                estado de los servicios
+#   docker compose logs -f api       registros de un servicio
+#   docker compose down              baja todo al terminar (los datos quedan en los volúmenes)
+#
+# Solo los servicios de apoyo, para correr la API con dotnet run o la web con npm run dev:
+#   docker compose up -d postgres redis mailpit
+#
+# Accesos (puertos sobrescribibles desde .env):
+#   API       http://localhost:5207   (API_PORT)        la app móvil llega con: adb reverse tcp:5207 tcp:5207
+#   Web       http://localhost:8080   (WEB_PORT)        requiere el repositorio hermano ../uvoluntapp-web
+#   Mailpit   http://localhost:8025   (MAILPIT_UI_PORT) correos capturados; SMTP en 1025
+#   Postgres  localhost:5432          (POSTGRES_PORT)
+#   Redis     localhost:6379          (REDIS_PORT)
+# Las imágenes usan el bucket R2 configurado en .env, también en local.
+# El despliegue usa compose.deploy.yaml con las imágenes publicadas en GHCR.
+
+name: uvoluntapp-local
+
 services:
-  postgres_db:
+  postgres:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:-uvoluntapp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env}
+      POSTGRES_DB: ${POSTGRES_DB:-uvoluntapp}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 10s
 
-  seq:
-    image: datalust/seq:latest
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  mailpit:
+    image: axllent/mailpit:v1.34.0
     restart: unless-stopped
     environment:
-      ACCEPT_EULA: Y
-      SEQ_FIRSTRUN_ADMINPASSWORD: ${SEQ_ADMIN_PASSWORD}
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: 5000
     ports:
-      - "5341:80"
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
     volumes:
-      - seq_data:/data
+      - mailpit_data:/data
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 
   api:
     build:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
+    env_file:
+      - .env
     environment:
-      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT}
-      ASPNETCORE_URLS: ${ASPNETCORE_URLS}
-      ENABLE_HTTPS_REDIRECTION: ${ENABLE_HTTPS_REDIRECTION}
-      DB_CONNECTION_STRING: ${DB_CONNECTION_STRING}
-      JWT_SECRET: ${JWT_SECRET}
-      JWT_ISSUER: ${JWT_ISSUER}
-      JWT_AUDIENCE: ${JWT_AUDIENCE}
-      JWT_EXPIRY_MINUTES: ${JWT_EXPIRY_MINUTES}
-      JWT_REFRESH_DAYS: ${JWT_REFRESH_DAYS}
-      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
-      S3_SECRET_KEY: ${S3_SECRET_KEY}
-      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL}
-      STORAGE_PUBLIC_BASE_URL: ${STORAGE_PUBLIC_BASE_URL}
-      STORAGE_UPLOAD_BUCKET: ${STORAGE_UPLOAD_BUCKET}
-      SUPERUSER_EMAIL: ${SUPERUSER_EMAIL}
-      SUPERUSER_PASSWORD: ${SUPERUSER_PASSWORD}
-      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
-      SMTP_HOST: ${SMTP_HOST}
-      SMTP_PORT: ${SMTP_PORT}
-      SMTP_USER: ${SMTP_USER}
-      SMTP_PASS: ${SMTP_PASS}
-      GOOGLE_CLIENT_IDS: ${GOOGLE_CLIENT_IDS}
-      GOOGLE_CLIENT_ID_DESKTOP: ${GOOGLE_CLIENT_ID_DESKTOP}
-      SEQ_URL: http://seq:5341
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      DB_CONNECTION_STRING: Host=postgres;Port=5432;Database=${POSTGRES_DB:-uvoluntapp};Username=${POSTGRES_USER:-uvoluntapp};Password=${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env}
+      REDIS_CONNECTION_STRING: redis:6379
+      MAILPIT_HOST: mailpit
+      MAILPIT_SMTP_PORT: "1025"
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:8080}
     ports:
-      - "8080:8080"
+      - "${API_PORT:-5207}:8080"
     depends_on:
-      postgres_db:
+      postgres:
         condition: service_healthy
-      seq:
-        condition: service_started
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../uvoluntapp-web
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: http://localhost:${API_PORT:-5207}/api/v1
+      GOOGLE_CLIENT_ID: ${GOOGLE_WEB_CLIENT_ID:-}
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    depends_on:
+      - api
 
 volumes:
   pgdata:
     driver: local
-  seq_data:
+  redis_data:
+    driver: local
+  mailpit_data:
     driver: local

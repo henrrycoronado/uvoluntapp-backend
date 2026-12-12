@@ -8,13 +8,10 @@
 **/bin/
 **/obj/
 **/TestResults/
-tests/bin/
-tests/obj/
+tests/
 
 .env
 .env.*
-docs/.env
-docs/.env.*
 
 *.user
 *.suo

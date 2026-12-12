@@ -1,0 +1,73 @@
+# Despliegue con imágenes ya construidas y publicadas por la CD en GitHub Container Registry.
+# El despliegue es manual y autorizado (informe 3.3.3); ningún pipeline ejecuta este archivo.
+#
+#   cp .env.example .env.deploy   # completar los valores reales fuera del repositorio
+#   UVOLUNTAPP_TAG=v1.0.0 docker compose -f compose.deploy.yaml --env-file .env.deploy pull
+#   UVOLUNTAPP_TAG=v1.0.0 docker compose -f compose.deploy.yaml --env-file .env.deploy up -d
+#
+# UVOLUNTAPP_TAG: vX.Y.Z para una versión liberada, o develop / sha-<commit> para el entorno de pruebas.
+# La terminación TLS la hace el proxy inverso del servidor, fuera de este archivo.
+
+name: uvoluntapp
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Define POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?Define POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    image: ghcr.io/henrrycoronado/uvoluntapp-backend:${UVOLUNTAPP_TAG:?Define UVOLUNTAPP_TAG}
+    restart: unless-stopped
+    env_file:
+      - ${UVOLUNTAPP_ENV_FILE:-.env.deploy}
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      DB_CONNECTION_STRING: Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      REDIS_CONNECTION_STRING: redis:6379
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    image: ghcr.io/henrrycoronado/uvoluntapp-web:${UVOLUNTAPP_TAG:?Define UVOLUNTAPP_TAG}
+    restart: unless-stopped
+    environment:
+      # Ruta de la API vista desde el navegador; el proxy inverso enruta /api hacia el servicio api.
+      API_BASE_URL: ${WEB_API_BASE_URL:-/api/v1}
+      GOOGLE_CLIENT_ID: ${GOOGLE_WEB_CLIENT_ID:-}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8081}:8080"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  redis_data:
