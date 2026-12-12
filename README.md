@@ -53,13 +53,41 @@ dotnet test
 dotnet format --verify-no-changes
 ```
 
-Las pruebas están etiquetadas por módulo (`M1`, `M2`, `M4`, `Core`) y por capa (`Unit`, `Integration`, `Contract`), para ejecutar solo una parte:
+### Pruebas
+
+Hay tres tipos de prueba en `tests/Uvoluntapp.Backend.Tests/`:
+
+- `Unit/`: reglas de dominio, validaciones y servicios de aplicación, sin base de datos.
+- `Integration/`: la API y la persistencia contra un PostgreSQL 16 real que Testcontainers crea para la prueba. Necesitan Docker.
+- `Contract/`: comprueba que `contracts/openapi.yaml` coincide con los controladores.
+
+`dotnet test` ejecuta todas. Para ejecutar una parte o medir la cobertura, usa `scripts/test-module.sh <módulo> [capa]`:
 
 ```bash
-scripts/test-module.sh M1               # todo M1
-scripts/test-module.sh M2 unit          # unitarias de M2
-scripts/test-module.sh all contract     # contrato OpenAPI frente a los controladores
+scripts/test-module.sh all                  # todas las pruebas
+scripts/test-module.sh M1                   # todo M1 (también M2, M4 y Core)
+scripts/test-module.sh M2 unit              # solo unitarias de M2 (unit | integration | contract)
+scripts/test-module.sh all contract         # contrato OpenAPI frente a los controladores
+scripts/test-module.sh HU-M1-01             # solo las pruebas de una historia de usuario
+COVERAGE=1 scripts/test-module.sh all       # además deja resultados .trx y cobertura Cobertura en TestResults/
 ```
+
+La cobertura excluye las migraciones y el código generado (`coverage.runsettings`). El resumen de cada ejecución queda en `TestResults/<id>/coverage.cobertura.xml` (atributos `line-rate` y `branch-rate`). Las suites pasan con cualquier zona horaria; la CI corre en UTC.
+
+#### Cómo agregar una prueba
+
+1. Colócala en `Unit/`, `Integration/` o `Contract/` según lo que verifica, dentro de la carpeta del área (`Accounts`, `Planning`, `Audit`…).
+2. Etiqueta la clase o el método con el módulo, la capa y la historia que respalda:
+
+   ```csharp
+   [Trait("Module", "M2")]
+   [Trait("Layer", "Integration")]
+   [Trait("HU", "HU-M2-07")]
+   ```
+
+   Usa `HU=Transversal` cuando la prueba no responde a una historia concreta. Estas etiquetas son las que usa `scripts/test-module.sh` y las que permiten rastrear cada criterio de aceptación hasta sus pruebas.
+3. Nombra el método con lo que comprueba, en inglés y como frase (`ZeroCapacityRejectsWithoutRecordingAnEnrollment`).
+4. Antes de subir, ejecuta el módulo afectado; el hook de pre-push corre las unitarias y las de contrato, y la CI corre todas.
 
 ## Entorno local con Docker
 
